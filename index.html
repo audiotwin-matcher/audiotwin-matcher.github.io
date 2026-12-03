@@ -74,6 +74,7 @@ footer{color:var(--mute);font-size:13px;margin-top:22px;line-height:1.6}
 
 .top{display:flex;justify-content:flex-end;margin-bottom:6px}
 .lockbox{text-align:center;padding:28px 12px}.lockbox .ico{font-size:30px}.lockbox p{margin:10px 0 4px}.calib{height:6px;border-radius:9px;background:#2a2a2a;overflow:hidden;max-width:260px;margin:14px auto 6px}.calib i{display:block;height:100%;width:35%;border-radius:9px;background:linear-gradient(90deg,var(--lime),#ff7ab6);animation:calib 1.6s ease-in-out infinite}@keyframes calib{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
+.boost{margin:8px 0 0;font-size:14px;color:#ff9ccc;font-weight:600}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{background:none;border:0;color:var(--mute);font:inherit;font-size:14px;padding:6px 12px;cursor:pointer;min-height:36px;white-space:nowrap}
 @media (max-width:440px){.lang button{font-size:13px;padding:6px 8px}}
@@ -133,6 +134,7 @@ details.help a{color:var(--lime)}
   <div>
     <h1 data-i="title"></h1>
     <p class="sub" data-i="sub"></p>
+    <p class="boost" data-i="boost"></p>
   </div>
 </header>
 
@@ -268,7 +270,7 @@ const T = {
   en: {
     twoWay:"✓ Two-way verified", farNote:"Closest so far, not a match yet", wBad:"Doesn't match", seekT:"Is anyone already looking for you?", seekH:"Fill in section 1 (\"You\"), then check. No sign-up needed.", seekBtn:"Check who's looking for me", seekNone:"Nobody is looking for someone like you yet. Sign up below so your twin finds you when they join.", seekMore:"Sign up below to confirm it's you and see their Instagram.", seekNeed:"Fill in your city, country and age first.", ocrBtn:"📷 Fill from screenshots", ocrH:"Pick your Audio Twin screenshots (\"close to…\" and \"How you're connected\"). They are read on your phone, never uploaded.", ocrRun:"Reading screenshots…", ocrFail:"Couldn't read the text. Please type it in.",
     seekSome:n=>`${n} ${n===1?'person is':'people are'} looking for someone like you!`, seekFrom:c=>`Someone in ${c}`, ocrDone:n=>`Filled ${n} boxes. Please check them.`,
-    title:'Find your actual Audio Twin',
+    title:'Find your actual Audio Twin', boost:'🚀 Every new listener makes matching sharper. Share it: your Audio Twin might be searching for you right now!',
     sub:"**Not just a match. Your actual Audio Twin.**\nThe only **two-way verified** matcher: you must be their twin AND they must be yours. Enter what your Wrapped cards show. When your twin signs up too, you match.",
     tabForm:'Sign up & match', tabLook:'My results', tabBoard:'Top charts',
     s1:'1. You', s1h:"This is how your twin sees you in their Wrapped.\n**Fill in everything** except boxes marked Optional. Typos are OK.",
@@ -318,7 +320,7 @@ const T = {
   zh: {
     twoWay:"✓ 雙向驗證", farNote:"目前最接近的人，還不算配對", wBad:"對不上", seekT:"有人已經在找你了嗎？", seekH:"填好第 1 區「你自己」就能查，不用登記。", seekBtn:"查查有沒有人在找我", seekNone:"目前還沒有人在找像你這樣的人。在下面登記，你的 Twin 一來就找得到你。", seekMore:"在下面登記，就能確認是不是你，並看到對方的 IG。", seekNeed:"請先填你的城市、國家和年齡。", ocrBtn:"📷 用截圖自動填", ocrH:"選你的 Audio Twin 截圖（「close to…」和「How you're connected」那兩張）。只在你的手機上讀取，不會上傳。", ocrRun:"讀取截圖中…", ocrFail:"讀不到文字，請手動填寫。",
     seekSome:n=>`有 ${n} 個人可能正在找你！`, seekFrom:c=>`來自 ${c} 的人`, ocrDone:n=>`已填好 ${n} 格，請檢查一下。`,
-    title:'找到真正的 Audio Twin',
+    title:'找到真正的 Audio Twin', boost:'🚀 每多一個人加入，配對就更準。分享出去，你的 Audio Twin 可能正在找你！',
     sub:"**不是像你的人，是真正的那一位。**\n唯一**雙向驗證**的配對站：你是他的 Twin，他也是你的 Twin，才算配對。把 Wrapped 卡片上的資料填進來，對方也登記就會配到。",
     tabForm:'登記配對', tabLook:'查我的結果', tabBoard:'Top 排行',
     s1:'1. 你自己', s1h:"這是對方在 Wrapped 裡看到的你。\n除了標「選填」的，**都要填**。打錯字沒關係。",
@@ -371,7 +373,7 @@ T.zh.shareTxt = T.en.shareTxt;   // 分享文案一律用英文，對方才看�
 T.es = Object.assign({}, T.en, {
     twoWay:"✓ Verificado en ambos sentidos", farNote:"Lo más cercano por ahora, aún no es match", wBad:"No coincide", seekT:"¿Alguien ya te está buscando?", seekH:"Rellena la sección 1 (\"Tú\") y consulta. Sin registrarte.", seekBtn:"Ver si alguien me busca", seekNone:"Aún nadie busca a alguien como tú. Regístrate abajo para que tu twin te encuentre al llegar.", seekMore:"Regístrate abajo para confirmarlo y ver su Instagram.", seekNeed:"Primero pon tu ciudad, país y edad.", ocrBtn:"📷 Rellenar con capturas", ocrH:"Elige tus capturas de Audio Twin (\"close to…\" y \"How you're connected\"). Se leen en tu móvil, nunca se suben.", ocrRun:"Leyendo capturas…", ocrFail:"No se pudo leer el texto. Escríbelo a mano.",
     seekSome:n=>`¡${n} persona${n===1?'':'s'} podría${n===1?'':'n'} estar buscándote!`, seekFrom:c=>`Alguien en ${c}`, ocrDone:n=>`Rellenadas ${n} casillas. Revísalas.`,
-    title:'Encuentra a tu verdadero Audio Twin',
+    title:'Encuentra a tu verdadero Audio Twin', boost:'🚀 Cada persona nueva hace el match más preciso. Compártelo: ¡tu Audio Twin podría estar buscándote ahora mismo!',
     sub:"**No es solo un match. Es tu Audio Twin de verdad.**\nEl único buscador con **verificación en ambos sentidos**: tú debes ser su twin y esa persona el tuyo. Escribe lo que muestran tus tarjetas de Wrapped. Cuando tu twin también se registre, harán match.",
     tabForm:'Registrarme', tabLook:'Mis resultados', tabBoard:'Rankings',
     s1:'1. Tú', s1h:"Así te ve tu twin en su Wrapped.\n**Rellena todo** salvo las casillas Opcional. Los errores de escritura no importan.",
@@ -441,7 +443,7 @@ const WHY_EN = {'歌手相同':'same artist','國家不同':'country','城市不
 T.ja = Object.assign({}, T.en, {
     twoWay:"✓ 双方向で確認済み", farNote:"今いちばん近い人。まだマッチではありません", wBad:"一致しない", seekT:"もう誰かがあなたを探している？", seekH:"セクション1「あなた」を入力すると調べられます。登録は不要です。", seekBtn:"私を探している人を調べる", seekNone:"まだあなたのような人を探している人はいません。下で登録しておけば、Twinが来たときに見つけてもらえます。", seekMore:"下で登録すると、本当にあなたか確認でき、相手のInstagramも見られます。", seekNeed:"先に都市・国・年齢を入力してください。", ocrBtn:"📷 スクショから自動入力", ocrH:"Audio Twinのスクショ（「close to…」と「How you're connected」）を選んでください。スマホの中だけで読み取り、アップロードしません。", ocrRun:"スクショを読み取り中…", ocrFail:"文字を読み取れませんでした。手入力してください。",
     seekSome:n=>`${n}人があなたのような人を探しているかも！`, seekFrom:c=>`${c}の人`, ocrDone:n=>`${n}項目を入力しました。確認してください。`,
-    title:'本当のAudio Twinを見つけよう',
+    title:'本当のAudio Twinを見つけよう', boost:'🚀 参加者が増えるほどマッチングは正確に。シェアしよう、あなたのAudio Twinも今あなたを探しているかも！',
     sub:"**似ている人じゃない。本当のあの人へ。**\n唯一の**双方向確認**マッチング：あなたが相手のTwinで、相手もあなたのTwinのときだけマッチします。Wrappedのカードに出た情報を入力するだけ。",
     tabForm:'登録してマッチ', tabLook:'結果を見る', tabBoard:'ランキング',
     s1:'1. あなた', s1h:"Twinのwrappedにはあなたがこう表示されています。\n「任意」以外は**すべて入力**してください。多少の打ち間違いは大丈夫です。",
@@ -489,7 +491,7 @@ T.ja = Object.assign({}, T.en, {
 T.ko = Object.assign({}, T.en, {
     twoWay:"✓ 양방향 확인", farNote:"지금까지 가장 가까운 사람, 아직 매치는 아니에요", wBad:"불일치", seekT:"벌써 누군가 나를 찾고 있을까?", seekH:"1번 '나' 항목만 채우면 확인할 수 있어요. 가입 필요 없어요.", seekBtn:"나를 찾는 사람 확인하기", seekNone:"아직 나 같은 사람을 찾는 사람이 없어요. 아래에서 등록해 두면 트윈이 왔을 때 나를 찾을 수 있어요.", seekMore:"아래에서 등록하면 정말 나인지 확인하고 상대의 인스타그램도 볼 수 있어요.", seekNeed:"먼저 도시, 나라, 나이를 입력해 주세요.", ocrBtn:"📷 스크린샷으로 자동 입력", ocrH:"Audio Twin 스크린샷(“close to…”와 “How you're connected”)을 고르세요. 휴대폰 안에서만 읽고 업로드하지 않아요.", ocrRun:"스크린샷 읽는 중…", ocrFail:"글자를 읽지 못했어요. 직접 입력해 주세요.",
     seekSome:n=>`${n}명이 나 같은 사람을 찾고 있을지도 몰라요!`, seekFrom:c=>`${c}의 누군가`, ocrDone:n=>`${n}칸을 채웠어요. 확인해 주세요.`,
-    title:'진짜 Audio Twin 찾기',
+    title:'진짜 Audio Twin 찾기', boost:'🚀 한 명이 늘 때마다 매칭이 더 정확해져요. 공유해 주세요, 지금 당신의 Audio Twin도 당신을 찾고 있을지 몰라요!',
     sub:"**비슷한 사람이 아니라, 진짜 그 사람.**\n유일한 **양방향 확인** 매칭: 내가 상대의 트윈이고 상대도 나의 트윈일 때만 매치돼요. Wrapped 카드에 나온 정보를 입력하세요.",
     tabForm:'등록하고 매칭', tabLook:'내 결과', tabBoard:'차트',
     s1:'1. 나', s1h:"트윈의 Wrapped에는 내가 이렇게 보여요.\n'선택' 칸 말고는 **모두 입력**해 주세요. 오타는 괜찮아요.",
