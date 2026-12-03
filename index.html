@@ -340,7 +340,7 @@ const T = {
     wBoth:'Same "connected" page', wYou:'Your twin matches them', wThem:'Their twin matches you',
     locked:'Below 75%, Instagram hidden', sameTop:(n,a)=>`${n} other ${n===1?'person has':'people have'} ${a} as their top artist too.`,
     edit:'Edit my info', del:'Delete my info', delSure:'Press again to delete', deleted:'Deleted.', delErr:'Delete failed, try later.',
-    shareT:'Help your twin find you', shareH:"Your twin may not know this site. Post this where they might see it:",
+    shareT:'Help your twin find you', shareH:"Your twin may not know this site. Post this where they might see it (we added a line in their language):", shareFriend:c=>`Know anyone in ${c}? Send it to them too. It only works if your twin signs up here.`,
     shareX:'Post on X', shareTh:'Post on Threads', shareWa:'WhatsApp', shareCopy:'Copy text', copied:'Copied!', shareNative:'Share...',
     shareTxt:(d,u)=>`Looking for my Spotify #AudioTwin 🎧 They\'re close to ${[d.tw_city,d.tw_country].filter(Boolean).join(', ')}${d.tw_age?', '+d.tw_age:''}${d.tw_sign?', '+d.tw_sign:''}${d.link_a&&d.link_b?`. We hop from ${d.link_a} to ${d.link_b}`:''}. Is it you? Find your twin 👉 ${u} #SpotifyWrapped`,
     lockT:'Top charts unlock once the data reaches statistical significance.', lockS:'Calibrating…',
@@ -390,7 +390,7 @@ const T = {
     wBoth:'Connected 頁相同', wYou:'你看到的 Twin 對上他', wThem:'他看到的 Twin 對上你',
     locked:'分數未達 75%，暫不顯示 IG', sameTop:(n,a)=>`另外有 ${n} 人的 Top 1 藝人也是 ${a}。`,
     edit:'修改我的資料', del:'刪除我的資料', delSure:'再按一次確認刪除', deleted:'已刪除。', delErr:'刪除失敗，稍後再試',
-    shareT:'幫你的 Twin 找到你', shareH:"你的 Twin 可能不知道這個網站。把這段貼到他可能看到的地方（英文比較多人看得懂）：",
+    shareT:'幫你的 Twin 找到你', shareH:"你的 Twin 可能不知道這個網站。把這段貼到他可能看到的地方（已經幫你加上對方國家的語言）：", shareFriend:c=>`你在 ${c} 有朋友嗎？也傳給他們。要你的 Twin 也來這裡登記才配得到。`,
     shareX:'發到 X', shareTh:'發到 Threads', shareWa:'WhatsApp', shareCopy:'複製文字', copied:'已複製！', shareNative:'分享…',
     shareTxt:null,
     lockT:'排行榜將在數據達到統計顯著性後解鎖。', lockS:'數據校準中…',
@@ -443,7 +443,7 @@ T.es = Object.assign({}, T.en, {
     wBoth:'Misma página de "conexión"', wYou:'Tu twin coincide con esta persona', wThem:'Su twin coincide contigo',
     locked:'Menos de 75%, Instagram oculto', sameTop:(n,a)=>`${n} ${n===1?'persona más tiene':'personas más tienen'} a ${a} como artista top.`,
     edit:'Editar mis datos', del:'Borrar mis datos', delSure:'Pulsa otra vez para borrar', deleted:'Borrado.', delErr:'No se pudo borrar, inténtalo más tarde.',
-    shareT:'Ayuda a tu twin a encontrarte', shareH:"Puede que tu twin no conozca este sitio. Publica esto donde pueda verlo:",
+    shareT:'Ayuda a tu twin a encontrarte', shareH:"Puede que tu twin no conozca este sitio. Publica esto donde pueda verlo (añadimos una línea en su idioma):", shareFriend:c=>`¿Conoces a alguien en ${c}? Pásaselo también. Solo funciona si tu twin se registra aquí.`,
     shareX:'Publicar en X', shareTh:'Publicar en Threads', shareCopy:'Copiar texto', copied:'¡Copiado!', shareNative:'Compartir...',
     lockT:'Los rankings se desbloquean cuando los datos alcanzan significancia estadística.', lockS:'Calibrando…',
     month:'Mes'
@@ -512,7 +512,7 @@ T.ja = Object.assign({}, T.en, {
     wBoth:'同じ「connected」ページ', wYou:'あなたのTwin情報と一致', wThem:'相手のTwin情報があなたと一致',
     locked:'75%未満のためInstagramは非表示', sameTop:(n,a)=>`ほかに${n}人がトップアーティストに${a}を挙げています。`,
     edit:'情報を編集', del:'情報を削除', delSure:'もう一度押すと削除', deleted:'削除しました。', delErr:'削除できませんでした。あとでお試しください。',
-    shareT:'Twinに見つけてもらおう', shareH:"Twinはこのサイトを知らないかもしれません。見てもらえそうな場所に投稿しよう（英語のほうが伝わりやすいです）：",
+    shareT:'Twinに見つけてもらおう', shareH:"Twinはこのサイトを知らないかもしれません。見てもらえそうな場所に投稿しよう（相手の国の言葉も1行入れています）：", shareFriend:c=>`${c}に知り合いはいますか？その人にも送ってみて。Twinがここに登録しないとマッチしません。`,
     shareX:'Xに投稿', shareTh:'Threadsに投稿', shareCopy:'テキストをコピー', copied:'コピーしました！', shareNative:'シェア...',
     lockT:'ランキングはデータが統計的有意性に達すると公開されます。', lockS:'キャリブレーション中…',
     month:'月'
@@ -560,7 +560,7 @@ T.ko = Object.assign({}, T.en, {
     wBoth:'같은 “connected” 페이지', wYou:'내 트윈 정보와 일치', wThem:'상대의 트윈 정보가 나와 일치',
     locked:'75% 미만이라 인스타그램 숨김', sameTop:(n,a)=>`${n}명이 더 ${a}을(를) 톱 아티스트로 꼽았어요.`,
     edit:'내 정보 수정', del:'내 정보 삭제', delSure:'한 번 더 누르면 삭제', deleted:'삭제했어요.', delErr:'삭제하지 못했어요. 나중에 다시 시도해 주세요.',
-    shareT:'트윈이 나를 찾게 도와주세요', shareH:"트윈은 이 사이트를 모를 수 있어요. 볼 만한 곳에 올려 주세요(영어가 더 잘 통해요):",
+    shareT:'트윈이 나를 찾게 도와주세요', shareH:"트윈은 이 사이트를 모를 수 있어요. 볼 만한 곳에 올려 주세요(상대 나라 언어로 한 줄 넣었어요):", shareFriend:c=>`${c}에 아는 사람이 있나요? 그분께도 보내주세요. 트윈이 여기 등록해야 매치돼요.`,
     shareX:'X에 올리기', shareTh:'Threads에 올리기', shareCopy:'텍스트 복사', copied:'복사했어요!', shareNative:'공유...',
     lockT:'차트는 데이터가 통계적 유의성에 도달하면 공개돼요.', lockS:'보정 중…',
     month:'월'
@@ -728,11 +728,41 @@ function ring(p){
   <text x="36" y="42" text-anchor="middle">${Number(p)|0}%</text></svg>`;
 }
 
+// 分享給 Twin 那一國：用對方國家的語言多寫一行，連結帶 ?ref= 讓 GoatCounter 看得到來源
+const CTRY_LANG = {Spain:'es',Mexico:'es',Argentina:'es',Chile:'es',Colombia:'es',Peru:'es',Brazil:'pt',Portugal:'pt',France:'fr',Belgium:'fr',Morocco:'fr',Germany:'de',Austria:'de',Switzerland:'de',Italy:'it',Netherlands:'nl',Poland:'pl',Turkey:'tr',Indonesia:'id',Japan:'ja','South Korea':'ko',Taiwan:'zh','Hong Kong':'zh',Macau:'zh',China:'zh'};
+const LOCAL_SHARE = {
+  es:(c,u)=>`¿Eres mi Audio Twin de Spotify? 🎧 Spotify dice que mi twin está cerca de ${c}. Si eres tú, búscame aquí 👇`,
+  pt:(c,u)=>`Você é meu Audio Twin do Spotify? 🎧 O Spotify diz que meu gêmeo musical está perto de ${c}. Se for você, me encontra aqui 👇`,
+  fr:(c,u)=>`Es-tu mon Audio Twin Spotify ? 🎧 Spotify dit que mon jumeau musical est près de ${c}. Si c'est toi, retrouve-moi ici 👇`,
+  de:(c,u)=>`Bist du mein Spotify Audio Twin? 🎧 Laut Spotify ist mein Musik-Zwilling in der Nähe von ${c}. Wenn du es bist, finde mich hier 👇`,
+  it:(c,u)=>`Sei il mio Audio Twin di Spotify? 🎧 Spotify dice che il mio gemello musicale è vicino a ${c}. Se sei tu, trovami qui 👇`,
+  nl:(c,u)=>`Ben jij mijn Spotify Audio Twin? 🎧 Volgens Spotify woont mijn muziektweeling in de buurt van ${c}. Ben jij het? Vind me hier 👇`,
+  pl:(c,u)=>`Jesteś moim Audio Twin ze Spotify? 🎧 Spotify mówi, że mój muzyczny bliźniak jest blisko ${c}. Jeśli to ty, znajdź mnie tutaj 👇`,
+  tr:(c,u)=>`Spotify Audio Twin'im sen misin? 🎧 Spotify'a göre müzik ikizim ${c} yakınlarında. Sensen beni burada bul 👇`,
+  id:(c,u)=>`Kamu Audio Twin Spotify-ku? 🎧 Kata Spotify kembaran musikku ada di dekat ${c}. Kalau itu kamu, temukan aku di sini 👇`,
+  ja:(c,u)=>`SpotifyのAudio Twinはあなた？🎧 Spotifyによると私の音楽の双子は${c}の近くにいるみたい。もしあなたならここで見つけて👇`,
+  ko:(c,u)=>`스포티파이 오디오 트윈, 혹시 당신인가요? 🎧 제 음악 쌍둥이가 ${c} 근처에 있대요. 당신이라면 여기서 저를 찾아주세요 👇`,
+  zh:(c,u)=>`你是我的 Spotify 音樂雙胞胎嗎？🎧 Spotify 說我的 Twin 在${c}附近。如果是你，來這裡找我 👇`
+};
+function shareText(d){
+  const u = SITE_URL + '?ref=twin-share';
+  const en = T.en.shareTxt(d, u);
+  const lang = CTRY_LANG[fixCountry(d.tw_country||'')];
+  const place = [d.tw_city, d.tw_country].filter(Boolean).join(', ');
+  return lang && LOCAL_SHARE[lang] && place ? LOCAL_SHARE[lang](place, u) + '\n\n' + en : en;
+}
+// X 有 280 字限制：雙語時只發對方語言那行＋連結
+function xText(txt){
+  if (!txt.includes('\n\n')) return txt;
+  return txt.split('\n\n')[0].replace(/ 👇$/, ' 👉 ' + SITE_URL + '?ref=twin-share') + ' #AudioTwin';
+}
 function shareBox(d){
   const box = el('div','share');
   box.append(el('h2',null,t('shareT')), el('p',null,t('shareH')));
-  const text = T.en.shareTxt(d, SITE_URL);
-  const ta = el('textarea'); ta.value = text; box.append(ta);
+  const ctry = fixCountry(d.tw_country||'');
+  if (ctry) box.append(el('p',null,t('shareFriend')(ctry)));
+  const text = shareText(d);
+  const ta = el('textarea'); ta.value = text; if (text.includes('\n')) ta.style.minHeight = '230px'; box.append(ta);
   const btns = el('div','sbtns');
   const link = (label, href, main) => { const a = el('a', main?'main':null, label); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
   if (navigator.share) {
@@ -741,7 +771,7 @@ function shareBox(d){
     btns.append(nb);
   }
   btns.append(
-    link(t('shareX'), 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(ta.value), !navigator.share),
+    link(t('shareX'), 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(xText(text)), !navigator.share),
     link(t('shareTh'), 'https://www.threads.net/intent/post?text=' + encodeURIComponent(ta.value)),
     link(t('shareWa'), 'https://wa.me/?text=' + encodeURIComponent(ta.value))
   );
