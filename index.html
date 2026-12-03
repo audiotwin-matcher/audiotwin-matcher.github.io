@@ -73,6 +73,7 @@ footer{color:var(--mute);font-size:13px;margin-top:22px;line-height:1.6}
 @media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}header svg{width:64px;height:64px}}
 
 .top{display:flex;justify-content:flex-end;margin-bottom:6px}
+.lockbox{text-align:center;padding:28px 12px}.lockbox .ico{font-size:30px}.lockbox p{margin:10px 0 4px}.calib{height:6px;border-radius:9px;background:#2a2a2a;overflow:hidden;max-width:260px;margin:14px auto 6px}.calib i{display:block;height:100%;width:35%;border-radius:9px;background:linear-gradient(90deg,var(--lime),#ff7ab6);animation:calib 1.6s ease-in-out infinite}@keyframes calib{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{background:none;border:0;color:var(--mute);font:inherit;font-size:14px;padding:6px 14px;cursor:pointer;min-height:36px}
 .lang button[aria-pressed=true]{background:var(--ink);color:#111;font-weight:700}
@@ -297,6 +298,7 @@ const T = {
     shareT:'Help your twin find you', shareH:"Your twin may not know this site. Post this where they might see it:",
     shareX:'Post on X', shareTh:'Post on Threads', shareWa:'WhatsApp', shareCopy:'Copy text', copied:'Copied!', shareNative:'Share...',
     shareTxt:(d,u)=>`Looking for my Spotify #AudioTwin 🎧 They\'re close to ${[d.tw_city,d.tw_country].filter(Boolean).join(', ')}${d.tw_age?', '+d.tw_age:''}${d.tw_sign?', '+d.tw_sign:''}${d.link_a&&d.link_b?`. We hop from ${d.link_a} to ${d.link_b}`:''}. Is it you? Find your twin 👉 ${u} #SpotifyWrapped`,
+    lockT:'Top charts unlock once the data reaches statistical significance.', lockS:'Calibrating…',
     month:'Month', err:{}
   },
   zh: {
@@ -344,6 +346,7 @@ const T = {
     shareT:'幫你的 Twin 找到你', shareH:"你的 Twin 可能不知道這個網站。把這段貼到他可能看到的地方（英文比較多人看得懂）：",
     shareX:'發到 X', shareTh:'發到 Threads', shareWa:'WhatsApp', shareCopy:'複製文字', copied:'已複製！', shareNative:'分享…',
     shareTxt:null,
+    lockT:'排行榜將在數據達到統計顯著性後解鎖。', lockS:'數據校準中…',
     month:'月',
     err:{'請填 IG 帳號':0}
   }
@@ -393,6 +396,7 @@ T.es = Object.assign({}, T.en, {
     edit:'Editar mis datos', del:'Borrar mis datos', delSure:'Pulsa otra vez para borrar', deleted:'Borrado.', delErr:'No se pudo borrar, inténtalo más tarde.',
     shareT:'Ayuda a tu twin a encontrarte', shareH:"Puede que tu twin no conozca este sitio. Publica esto donde pueda verlo:",
     shareX:'Publicar en X', shareTh:'Publicar en Threads', shareCopy:'Copiar texto', copied:'¡Copiado!', shareNative:'Compartir...',
+    lockT:'Los rankings se desbloquean cuando los datos alcanzan significancia estadística.', lockS:'Calibrando…',
     month:'Mes'
 });
 const ERR_ES = {
@@ -608,7 +612,7 @@ function renderResult(res, pin, quiet){
     } else body.append(el('span','locked',t('locked')));
     row.append(body); card.append(row);
   });
-  if(res.data.top1 && res.sameTop>1) card.append(el('p','hint', t('sameTop')(Math.max(0,res.sameTop-1), res.data.top1)));
+  if(res.data.top1 && res.sameTop>1 && !(res.board && (res.board.locked || (res.board.total||0) < BOARD_MIN))) card.append(el('p','hint', t('sameTop')(Math.max(0,res.sameTop-1), res.data.top1)));
   if(!likely) card.append(shareBox(res.data));
   card.append(remindBox(res.ig));
   const tools = el('div'); tools.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:14px';
@@ -668,6 +672,7 @@ $('#lf').addEventListener('submit', async ev=>{
   finally{ $('#lookBtn').disabled=false; }
 });
 
+const BOARD_MIN = 50;   // 登記人數到這裡才公開排行（不對外顯示數字）
 async function loadBoard(){
   const wrap = $('#boards');
   if(!boardCache){
@@ -675,8 +680,14 @@ async function loadBoard(){
     try{ boardCache = await call('api_board'); }catch(e){ wrap.innerHTML=''; wrap.append(el('p','empty',t('loadErr'))); return; }
   }
   const b = boardCache;
-  $('#btotal').textContent = t('total')(b.total);
   wrap.innerHTML='';
+  if(b.locked || (b.total||0) < BOARD_MIN){
+    $('#btotal').textContent='';
+    const box=el('div','lockbox'); box.append(el('div','ico','🔒'), el('p',null,t('lockT')));
+    const bar=el('div','calib'); bar.append(el('i')); box.append(bar, el('small','hint',t('lockS')));
+    wrap.append(box); return;
+  }
+  $('#btotal').textContent = t('total')(b.total);
   [[t('b1'), b.top1], [t('b2'), b.top12], [t('b3'), b.song]].forEach(([title, list])=>{
     const col = el('div'); col.append(el('h2',null,title));
     if(!list.length) col.append(el('p','hint',t('none')));
