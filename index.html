@@ -446,7 +446,7 @@ $('#countries').innerHTML = COUNTRIES.map(c=>`<option value="${c}">`).join('');
 $('#cities').innerHTML = 'Taipei,New Taipei,Taichung,Kaohsiung,Tainan,Taoyuan,Hsinchu,Hong Kong,Macau,Tokyo,Osaka,Kyoto,Yokohama,Nagoya,Fukuoka,Sapporo,Seoul,Busan,Incheon,Shanghai,Beijing,Shenzhen,Guangzhou,Singapore,Kuala Lumpur,Bangkok,Manila,Quezon City,Jakarta,Surabaya,Ho Chi Minh City,Hanoi,Mumbai,Delhi,Bangalore,Sydney,Melbourne,Brisbane,Perth,Auckland,London,Manchester,Birmingham,Glasgow,Dublin,Paris,Lyon,Berlin,Hamburg,Munich,Amsterdam,Rotterdam,Brussels,Madrid,Barcelona,Valencia,Seville,Lisbon,Porto,Rome,Milan,Naples,Vienna,Zurich,Stockholm,Oslo,Copenhagen,Helsinki,Warsaw,Prague,Budapest,Athens,Istanbul,Dubai,Cairo,Lagos,Johannesburg,Cape Town,New York,Los Angeles,Chicago,Houston,San Francisco,Seattle,Boston,Miami,Atlanta,Dallas,Toronto,Vancouver,Montreal,Mexico City,Guadalajara,Monterrey,Bogotá,Medellín,Lima,Santiago,Buenos Aires,Córdoba,São Paulo,Rio de Janeiro,Caracas,Quito,Montevideo'.split(',').map(c=>`<option value="${c}">`).join('');
 
 // 贊助連結（PayPal.me、Ko-fi 等都可以）：有了之後貼在這裡，按鈕就會出現
-const COFFEE_URL = '';
+const COFFEE_URL = 'https://ko-fi.com/pkdonatemeplease';
 function coffeeBox(){
   if (!COFFEE_URL) return null;
   const box = el('div','coffee-card'); box.append(el('p',null,t('coffeeH')));
