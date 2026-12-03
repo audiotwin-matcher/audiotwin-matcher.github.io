@@ -37,7 +37,8 @@ async function getBoard(force) {
   boardAt = Date.now();
   return boardCache;
 }
-const publicBoard = b => ({ total: b.total, top1: b.top1, top12: b.top12, song: b.song });
+const BOARD_MIN = 50;   // 人數夠多才公開排行和人數（前端不顯示數字）
+const publicBoard = b => b.total < BOARD_MIN ? { locked: true, top1: [], top12: [], song: [] } : ({ total: b.total, top1: b.top1, top12: b.top12, song: b.song });
 function sameTop(d, b) {
   if (!m.norm(d.top1)) return 0;
   const g = b._top1All.find(x => m.nearArtist(x.name, d.top1));
@@ -71,7 +72,7 @@ async function notify(me, meIg, rows) {
 
 async function result(ig, d, rows) {
   const b = await getBoard();
-  return { ok: true, ig, data: d, matches: m.matchesFor(d, ig, rows), sameTop: sameTop(d, b), board: publicBoard(b) };
+  return { ok: true, ig, data: d, matches: m.matchesFor(d, ig, rows), sameTop: b.total < BOARD_MIN ? 0 : sameTop(d, b), board: publicBoard(b) };
 }
 
 const API = {
