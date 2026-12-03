@@ -663,7 +663,7 @@ document.querySelectorAll('#f input').forEach(inp => {
   });
 });
 
-const API_V2 = /\.vercel\.app$/.test(location.hostname) ? '/api/rpc' : '';
+const API_V2 = 'https://audiotwin-matcher.vercel.app/api/rpc';
 const API = 'https://script.google.com/macros/s/AKfycbzRvgxll-s9opCcejyw81qdjbk2Qc524I2xV2JNjxa8gDQLSpX9Xf0CVucOFe_Dvppn6g/exec';
 const call = (fn, arg) => (window.google && google.script && google.script.run)
   ? new Promise((ok, bad) => { google.script.run.withSuccessHandler(ok).withFailureHandler(bad)[fn](arg); })
