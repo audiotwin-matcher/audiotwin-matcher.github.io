@@ -1,0 +1,6 @@
+{
+  "name": "audiotwin-matcher",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "dependencies": { "@neondatabase/serverless": "1.0.1" }
+}
