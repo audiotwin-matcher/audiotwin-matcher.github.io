@@ -9,7 +9,8 @@ async function mirror() {
   const COLS = ['my_city','my_country','my_age','my_sign','my_joined_m','my_joined_y','tw_city','tw_country','tw_age','tw_sign','tw_joined_m','tw_joined_y','link_a','link_b','shared_n','song','song_artist','song_plays','top1','top2','top_song','email','persona_ok'];
   const list = await db.allForSheet();
   const rows = list.map(r => [r.ig, new Date(r.created_at).toISOString(), new Date(r.updated_at).toISOString()].concat(COLS.map(k => (r.data || {})[k] || '')));
-  const payload = JSON.stringify({ t: Date.now(), head: ['ig', 'created', 'updated'].concat(COLS), rows });
+  // 簽章兩邊對中文的編碼不同，所以把非 ASCII 字元轉成 \uXXXX
+  const payload = JSON.stringify({ t: Date.now(), head: ['ig', 'created', 'updated'].concat(COLS), rows }).replace(/[\u007f-\uffff]/g, c => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
   const r = await fetch(APPS_SCRIPT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify({ fn: 'mirror', arg: { payload, sig: sign(payload) } }), redirect: 'follow' });
   const j = await r.json().catch(() => ({}));
