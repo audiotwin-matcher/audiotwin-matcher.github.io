@@ -4,18 +4,18 @@
 <base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Find your Audio Twin · Spotify Wrapped 2026</title>
+<title>Audio Twin Matcher · Find your actual Spotify Wrapped 2026 Audio Twin</title>
 <meta name="description" content="Spotify Wrapped 2026 matched you with a stranger in another country. Enter what you saw and find your Audio Twin for real. 找到你的 Spotify Audio Twin。">
 <!-- 分享預覽：網址若不同，把下面兩個 https://audiotwin-matcher.github.io/ 換成實際網址 -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Find your Spotify Audio Twin">
-<meta property="og:description" content="Wrapped 2026 matched you with a stranger abroad. Find them for real.">
+<meta property="og:title" content="Not just a match. Your actual Audio Twin.">
+<meta property="og:description" content="The only two-way verified Audio Twin matcher. Find the person Wrapped 2026 paired you with. EN · ES · 中文 · 日本語 · 한국어">
 <meta property="og:url" content="https://audiotwin-matcher.github.io/">
 <meta property="og:image" content="https://audiotwin-matcher.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Find your Spotify Audio Twin">
+<meta name="twitter:title" content="Not just a match. Your actual Audio Twin.">
 <meta name="twitter:description" content="Wrapped 2026 matched you with a stranger abroad. Find them for real.">
 <meta name="twitter:image" content="https://audiotwin-matcher.github.io/og.png">
 <meta name="theme-color" content="#121212">
@@ -75,7 +75,10 @@ footer{color:var(--mute);font-size:13px;margin-top:22px;line-height:1.6}
 .top{display:flex;justify-content:flex-end;margin-bottom:6px}
 .lockbox{text-align:center;padding:28px 12px}.lockbox .ico{font-size:30px}.lockbox p{margin:10px 0 4px}.calib{height:6px;border-radius:9px;background:#2a2a2a;overflow:hidden;max-width:260px;margin:14px auto 6px}.calib i{display:block;height:100%;width:35%;border-radius:9px;background:linear-gradient(90deg,var(--lime),#ff7ab6);animation:calib 1.6s ease-in-out infinite}@keyframes calib{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.lang button{background:none;border:0;color:var(--mute);font:inherit;font-size:14px;padding:6px 14px;cursor:pointer;min-height:36px}
+.lang button{background:none;border:0;color:var(--mute);font:inherit;font-size:14px;padding:6px 12px;cursor:pointer;min-height:36px;white-space:nowrap}
+@media (max-width:440px){.lang button{font-size:13px;padding:6px 8px}}
+[hidden]{display:none!important}
+html[lang=ko] body{word-break:keep-all}
 .lang button[aria-pressed=true]{background:var(--ink);color:#111;font-weight:700}
 label.req{color:var(--ink);font-weight:500}
 label.req>span[data-i]{color:var(--lime);font-weight:600}
@@ -86,6 +89,13 @@ label.opt input,label.opt select{border:1px dashed #4a4a4a;background:#161616}
 .tag.o{border:1px solid #555;color:var(--mute);font-weight:500}
 .fixhint{display:block;font-size:12px;color:var(--mute);margin-top:3px}
 .fix{display:block;font-size:12px;color:var(--lime);min-height:0;margin-top:3px}
+.badge2{display:inline-block;margin:4px 0 2px;padding:3px 9px;border-radius:999px;background:#1ed760;color:#111;font-size:12px;font-weight:800}
+.match.far{opacity:.75}.farnote{font-size:12px;color:var(--mute);margin:2px 0}
+.dot.x{background:#ff6b6b}
+.seek{margin-top:14px;padding:12px;border:1px dashed var(--blue);border-radius:12px}
+.seek h3{margin:0 0 4px;font-size:16px}.seekres{margin-top:8px;font-size:14px}.seekres b{color:var(--lime)}
+button.ghost2{background:none;border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:40px}
+.ocr{margin-top:10px}.ocr small{display:block;color:var(--mute);margin-top:6px}
 a.wbtn{display:inline-flex;align-items:center;gap:8px;background:#1ed760;color:#111;font-weight:700;text-decoration:none;border-radius:999px;padding:10px 18px;margin-top:6px}
 .wcard{border-color:#1ed760}
 .hint,.help li,.empty,header p{white-space:pre-line}
@@ -111,7 +121,7 @@ details.help a{color:var(--lime)}
 </head>
 <body>
 <div class="wrap">
-<div class="top"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="zh">中文</button></div></div>
+<div class="top"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="zh">中文</button><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="ko">한국어</button></div></div>
 <header>
   <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true">
     <circle cx="31" cy="42" r="22" fill="none" stroke="#c6f24e" stroke-width="5"/>
@@ -138,6 +148,7 @@ details.help a{color:var(--lime)}
     <h2 data-i="wT"></h2>
     <p class="hint" data-i="wH"></p>
     <a class="wbtn" href="https://www.spotify.com/wrapped/" target="_blank" rel="noopener" data-i="wBtn"></a>
+    <div class="ocr"><button type="button" class="ghost2" id="ocrBtn" data-i="ocrBtn"></button><input type="file" id="ocrFile" accept="image/*" multiple hidden><small data-i="ocrH"></small><p class="msg" id="ocrMsg" role="status"></p></div>
   </section>
   <section class="card">
     <h2 data-i="s1"></h2>
@@ -155,6 +166,7 @@ details.help a{color:var(--lime)}
       <label class="req"><span data-i="sign"></span><select id="my_sign" name="my_sign" class="signs" required></select></label>
       <label class="opt full"><span data-i="joined"></span><span class="row2"><select id="my_joined_m" name="my_joined_m" class="months"></select><input id="my_joined_y" name="my_joined_y" class="yr" inputmode="numeric" placeholder="2016"></span></label>
     </div>
+    <div class="seek"><h3 data-i="seekT"></h3><p class="hint" data-i="seekH"></p><button type="button" class="ghost2" id="seekBtn" data-i="seekBtn"></button><div class="seekres" id="seekRes" role="status"></div></div>
   </section>
 
   <section class="card">
@@ -254,8 +266,10 @@ const COUNTRIES = ['Taiwan','Hong Kong','Macau','China','Japan','South Korea','S
 
 const T = {
   en: {
-    title:'Find your Audio Twin',
-    sub:"Spotify paired you with a stranger. **Find them for real.**\nEnter what your Audio Twin cards show. When your twin signs up too, you match.",
+    twoWay:"✓ Two-way verified", farNote:"Closest so far, not a match yet", wBad:"Doesn't match", seekT:"Is anyone already looking for you?", seekH:"Fill in section 1 (\"You\"), then check. No sign-up needed.", seekBtn:"Check who's looking for me", seekNone:"Nobody is looking for someone like you yet. Sign up below so your twin finds you when they join.", seekMore:"Sign up below to confirm it's you and see their Instagram.", seekNeed:"Fill in your city, country and age first.", ocrBtn:"📷 Fill from screenshots", ocrH:"Pick your Audio Twin screenshots (\"close to…\" and \"How you're connected\"). They are read on your phone, never uploaded.", ocrRun:"Reading screenshots…", ocrFail:"Couldn't read the text. Please type it in.",
+    seekSome:n=>`${n} ${n===1?'person is':'people are'} looking for someone like you!`, seekFrom:c=>`Someone in ${c}`, ocrDone:n=>`Filled ${n} boxes. Please check them.`,
+    title:'Find your actual Audio Twin',
+    sub:"**Not just a match. Your actual Audio Twin.**\nThe only **two-way verified** matcher: you must be their twin AND they must be yours. Enter what your Wrapped cards show. When your twin signs up too, you match.",
     tabForm:'Sign up & match', tabLook:'My results', tabBoard:'Top charts',
     s1:'1. You', s1h:"This is how your twin sees you in their Wrapped.\n**Fill in everything** except boxes marked Optional. Typos are OK.",
     myCity:'Your city', myCountry:'Your country', age:'Age', sign:'Star sign', joined:'Joined Spotify (month / year)',
@@ -270,7 +284,7 @@ const T = {
     remTitle:'Check my Spotify Audio Twin matches', remDesc:(ig,u)=>`Open ${u} → "My results" and log in as @${ig} with your PIN.`,
     pv1:"**Your Instagram is never public.** Only people who match you at 75%+ see it. Scores are calculated on the server.",
     pv2:"Lower matches (30%+) only see your city, country, age, star sign and join date. Spotify already shows these to your twin.",
-    pv3:"Data sits in a private Google Sheet only the owner can open. It is used only for matching and anonymous charts, never sold or shared. Your optional email is only for match alerts.",
+    pv3:"Data sits in a private database only the site owner can access. It is used only for matching and anonymous charts, never sold or shared. Your optional email is only for match alerts.",
     pv4:"We never ask for your Spotify or Instagram password. Your PIN is stored hashed. Do not use a real password as your PIN.",
     pv5:"**Delete anytime:** \"My results\" → Instagram + PIN → Delete. It is removed right away.",
     pv6:"We can't verify Instagram accounts, so only message matches you trust. Not affiliated with Spotify.",
@@ -302,8 +316,10 @@ const T = {
     month:'Month', err:{}
   },
   zh: {
-    title:'找到你的 Audio Twin',
-    sub:"Spotify 幫你配了一位陌生人，**來這裡真的找到他。**\n把 Audio Twin 卡片上的資料填進來，對方也登記後就會配對成功。",
+    twoWay:"✓ 雙向驗證", farNote:"目前最接近的人，還不算配對", wBad:"對不上", seekT:"有人已經在找你了嗎？", seekH:"填好第 1 區「你自己」就能查，不用登記。", seekBtn:"查查有沒有人在找我", seekNone:"目前還沒有人在找像你這樣的人。在下面登記，你的 Twin 一來就找得到你。", seekMore:"在下面登記，就能確認是不是你，並看到對方的 IG。", seekNeed:"請先填你的城市、國家和年齡。", ocrBtn:"📷 用截圖自動填", ocrH:"選你的 Audio Twin 截圖（「close to…」和「How you're connected」那兩張）。只在你的手機上讀取，不會上傳。", ocrRun:"讀取截圖中…", ocrFail:"讀不到文字，請手動填寫。",
+    seekSome:n=>`有 ${n} 個人可能正在找你！`, seekFrom:c=>`來自 ${c} 的人`, ocrDone:n=>`已填好 ${n} 格，請檢查一下。`,
+    title:'找到真正的 Audio Twin',
+    sub:"**不是像你的人，是真正的那一位。**\n唯一**雙向驗證**的配對站：你是他的 Twin，他也是你的 Twin，才算配對。把 Wrapped 卡片上的資料填進來，對方也登記就會配到。",
     tabForm:'登記配對', tabLook:'查我的結果', tabBoard:'Top 排行',
     s1:'1. 你自己', s1h:"這是對方在 Wrapped 裡看到的你。\n除了標「選填」的，**都要填**。打錯字沒關係。",
     myCity:'你的城市', myCountry:'你的國家', age:'年齡', sign:'星座', joined:'加入 Spotify（月／年）',
@@ -318,7 +334,7 @@ const T = {
     remTitle:'回來查 Spotify Audio Twin 配對結果', remDesc:(ig,u)=>`打開 ${u} →「查我的結果」，用 @${ig} 和你的 PIN 登入。`,
     pv1:"**你的 IG 不會公開。**只有配對 75% 以上的人看得到，分數在伺服器上計算。",
     pv2:"分數較低（30% 以上）的人，只看得到你的城市、國家、年齡、星座和加入時間。這些 Spotify 本來就會給你的 Twin 看。",
-    pv3:"資料存在只有站長能開的私人 Google 試算表，只用於配對和匿名排行，不會出售或分享。Email 只用來通知新配對。",
+    pv3:"資料存在只有站長能存取的私人資料庫，只用於配對和匿名排行，不會出售或分享。Email 只用來通知新配對。",
     pv4:"不會跟你要 Spotify 或 IG 密碼。PIN 經過雜湊才儲存。請不要用真正的密碼當 PIN。",
     pv5:"**隨時可刪除：**「查我的結果」→ 輸入 IG 和 PIN → 刪除，立即移除。",
     pv6:"IG 無法驗證是否本人，私訊前請自己判斷。本站與 Spotify 無關。",
@@ -353,8 +369,10 @@ const T = {
 };
 T.zh.shareTxt = T.en.shareTxt;   // 分享文案一律用英文，對方才看得懂
 T.es = Object.assign({}, T.en, {
-    title:'Encuentra a tu Audio Twin',
-    sub:"Spotify te emparejó con un desconocido. **Encuéntralo de verdad.**\nEscribe lo que muestran tus tarjetas de Audio Twin. Cuando tu twin también se registre, harán match.",
+    twoWay:"✓ Verificado en ambos sentidos", farNote:"Lo más cercano por ahora, aún no es match", wBad:"No coincide", seekT:"¿Alguien ya te está buscando?", seekH:"Rellena la sección 1 (\"Tú\") y consulta. Sin registrarte.", seekBtn:"Ver si alguien me busca", seekNone:"Aún nadie busca a alguien como tú. Regístrate abajo para que tu twin te encuentre al llegar.", seekMore:"Regístrate abajo para confirmarlo y ver su Instagram.", seekNeed:"Primero pon tu ciudad, país y edad.", ocrBtn:"📷 Rellenar con capturas", ocrH:"Elige tus capturas de Audio Twin (\"close to…\" y \"How you're connected\"). Se leen en tu móvil, nunca se suben.", ocrRun:"Leyendo capturas…", ocrFail:"No se pudo leer el texto. Escríbelo a mano.",
+    seekSome:n=>`¡${n} persona${n===1?'':'s'} podría${n===1?'':'n'} estar buscándote!`, seekFrom:c=>`Alguien en ${c}`, ocrDone:n=>`Rellenadas ${n} casillas. Revísalas.`,
+    title:'Encuentra a tu verdadero Audio Twin',
+    sub:"**No es solo un match. Es tu Audio Twin de verdad.**\nEl único buscador con **verificación en ambos sentidos**: tú debes ser su twin y esa persona el tuyo. Escribe lo que muestran tus tarjetas de Wrapped. Cuando tu twin también se registre, harán match.",
     tabForm:'Registrarme', tabLook:'Mis resultados', tabBoard:'Rankings',
     s1:'1. Tú', s1h:"Así te ve tu twin en su Wrapped.\n**Rellena todo** salvo las casillas Opcional. Los errores de escritura no importan.",
     myCity:'Tu ciudad', myCountry:'Tu país', age:'Edad', sign:'Signo', joined:'Te uniste a Spotify (mes / año)',
@@ -369,7 +387,7 @@ T.es = Object.assign({}, T.en, {
     remTitle:'Revisar mis matches de Spotify Audio Twin', remDesc:(ig,u)=>`Abre ${u} → "Mis resultados" y entra como @${ig} con tu PIN.`,
     pv1:"**Tu Instagram nunca es público.** Solo lo ve quien coincida contigo al 75%+. Las puntuaciones se calculan en el servidor.",
     pv2:"Los matches más bajos (30%+) solo ven tu ciudad, país, edad, signo y fecha de registro. Spotify ya se los muestra a tu twin.",
-    pv3:"Los datos están en una hoja de Google privada que solo abre quien gestiona el sitio. Solo se usan para matches y rankings anónimos, nunca se venden ni comparten. Tu email opcional es solo para avisos.",
+    pv3:"Los datos están en una base de datos privada a la que solo accede quien gestiona el sitio. Solo se usan para matches y rankings anónimos, nunca se venden ni comparten. Tu email opcional es solo para avisos.",
     pv4:"Nunca pedimos tu contraseña de Spotify o Instagram. Tu PIN se guarda cifrado. No uses una contraseña real como PIN.",
     pv5:"**Bórralo cuando quieras:** \"Mis resultados\" → Instagram + PIN → Borrar. Se elimina al instante.",
     pv6:"No podemos verificar cuentas de Instagram: escribe solo a matches de confianza. No afiliado a Spotify.",
@@ -407,7 +425,7 @@ const ERR_ES = {
   'IG 或 PIN 不對':'Instagram o PIN incorrectos.',
   '找不到這個 IG，先填表登記吧':'No encontramos ese Instagram. Regístrate primero.'
 };
-const WHY_ES = {'國家':'país','城市':'ciudad','年齡':'edad','年齡差 1':'edad ±1','星座':'signo','聽歌時段':'horario de escucha','年齡差 2':'edad ±2','加入年月':'mes de registro','加入年份':'año de registro','加入年份差 1':'año de registro ±1','共同藝人數差 1':'nº de artistas en común ±1','播放次數相近':'reproducciones parecidas','共同重播歌曲':'canción en común','共同藝人數':'nº de artistas en común','播放次數':'reproducciones'};
+const WHY_ES = {'歌手相同':'mismo artista','國家不同':'país','城市不同':'ciudad','年齡不符':'edad','星座不同':'signo','加入年份不符':'año de registro','串連藝人不同':'artistas de conexión','歌曲不同':'canción','共同藝人數不符':'nº de artistas en común','播放次數不符':'reproducciones','國家':'país','城市':'ciudad','年齡':'edad','年齡差 1':'edad ±1','星座':'signo','聽歌時段':'horario de escucha','年齡差 2':'edad ±2','加入年月':'mes de registro','加入年份':'año de registro','加入年份差 1':'año de registro ±1','共同藝人數差 1':'nº de artistas en común ±1','播放次數相近':'reproducciones parecidas','共同重播歌曲':'canción en común','共同藝人數':'nº de artistas en común','播放次數':'reproducciones'};
 const SIGN_ES = ['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'];
 const MONTH_ES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const ERR_EN = {
@@ -418,16 +436,138 @@ const ERR_EN = {
   'IG 或 PIN 不對':'Instagram or PIN is wrong.',
   '找不到這個 IG，先填表登記吧':'Instagram not found. Sign up first.'
 };
-const WHY_EN = {'國家':'country','城市':'city','年齡':'age','年齡差 1':'age ±1','星座':'star sign','聽歌時段':'listening time','年齡差 2':'age ±2','加入年月':'joined month','加入年份':'joined year','加入年份差 1':'joined year ±1','共同藝人數差 1':'shared artist count ±1','播放次數相近':'play count close','共同重播歌曲':'shared song','共同藝人數':'shared artist count','播放次數':'play count'};
+const WHY_EN = {'歌手相同':'same artist','國家不同':'country','城市不同':'city','年齡不符':'age','星座不同':'star sign','加入年份不符':'join year','串連藝人不同':'linking artists','歌曲不同':'song','共同藝人數不符':'shared artist count','播放次數不符':'play count','國家':'country','城市':'city','年齡':'age','年齡差 1':'age ±1','星座':'star sign','聽歌時段':'listening time','年齡差 2':'age ±2','加入年月':'joined month','加入年份':'joined year','加入年份差 1':'joined year ±1','共同藝人數差 1':'shared artist count ±1','播放次數相近':'play count close','共同重播歌曲':'shared song','共同藝人數':'shared artist count','播放次數':'play count'};
+
+T.ja = Object.assign({}, T.en, {
+    twoWay:"✓ 双方向で確認済み", farNote:"今いちばん近い人。まだマッチではありません", wBad:"一致しない", seekT:"もう誰かがあなたを探している？", seekH:"セクション1「あなた」を入力すると調べられます。登録は不要です。", seekBtn:"私を探している人を調べる", seekNone:"まだあなたのような人を探している人はいません。下で登録しておけば、Twinが来たときに見つけてもらえます。", seekMore:"下で登録すると、本当にあなたか確認でき、相手のInstagramも見られます。", seekNeed:"先に都市・国・年齢を入力してください。", ocrBtn:"📷 スクショから自動入力", ocrH:"Audio Twinのスクショ（「close to…」と「How you're connected」）を選んでください。スマホの中だけで読み取り、アップロードしません。", ocrRun:"スクショを読み取り中…", ocrFail:"文字を読み取れませんでした。手入力してください。",
+    seekSome:n=>`${n}人があなたのような人を探しているかも！`, seekFrom:c=>`${c}の人`, ocrDone:n=>`${n}項目を入力しました。確認してください。`,
+    title:'本当のAudio Twinを見つけよう',
+    sub:"**似ている人じゃない。本当のあの人へ。**\n唯一の**双方向確認**マッチング：あなたが相手のTwinで、相手もあなたのTwinのときだけマッチします。Wrappedのカードに出た情報を入力するだけ。",
+    tabForm:'登録してマッチ', tabLook:'結果を見る', tabBoard:'ランキング',
+    s1:'1. あなた', s1h:"Twinのwrappedにはあなたがこう表示されています。\n「任意」以外は**すべて入力**してください。多少の打ち間違いは大丈夫です。",
+    myCity:'あなたの都市', myCountry:'あなたの国', age:'年齢', sign:'星座', joined:'Spotifyに登録した月／年',
+    req:'必須', opt:'任意', fixed:v=>`「${v}」に自動修正しました`,
+    helpT:'自分の年齢や登録日がわからない？確認方法',
+    helpAge:"年齢：生年月日はSpotifyのプロフィールで確認できます：",
+    helpJoin1:"登録日（簡単）：いちばん古い「Welcome to Spotify」メール。", helpGmail:'Gmailで検索',
+    helpJoin2:"登録日（正確）：プライバシー設定 →「データをダウンロード」。アカウントのファイルに作成日があります（数日かかります）。",
+    helpUnsure:"わからなければ年だけ、または空欄でOKです。",
+    pvT:'プライバシーと安全', coffee:'応援する', coffeeH:"人と人が本当につながれるものを作っている個人開発者です。\nTwinが見つかったら（あと少しでも）、コーヒー1杯が開発の励みになります ☕",
+    remT:'あとで確認するリマインダー', remH:"Twinはあとから登録するかもしれません。3日後にもう一度見てみてください（PINを忘れずに）。", remBtn:'Googleカレンダーに追加',
+    pv1:"**Instagramは公開されません。** 75%以上マッチした人だけに表示されます。スコアはサーバーで計算します。",
+    pv2:"それより低いマッチ（30%以上）には都市・国・年齢・星座・登録日だけが表示されます。これらはSpotifyがすでにTwinに見せている情報です。",
+    pv3:"データはサイト運営者だけがアクセスできる非公開のデータベースに保存され、マッチングと匿名ランキングにのみ使います。販売・共有はしません。メールは新しいマッチの通知にだけ使います。",
+    pv4:"SpotifyやInstagramのパスワードは一切聞きません。PINはハッシュ化して保存します。本物のパスワードをPINに使わないでください。",
+    pv5:"**いつでも削除できます：**「結果を見る」→ Instagram + PIN →「削除」。すぐに消えます。",
+    pv6:"Instagramアカウントの本人確認はできないので、信頼できる相手にだけ連絡してください。Spotifyとは無関係です。",
+    s2:'2. あなたのTwin（Spotifyからコピー）', s2h:"Audio Twinのカード：「Your audio twin is close to…」",
+    twCity:'Twinの都市', twCountry:'Twinの国',
+    s3:'3. How you\'re connected', s3h:"Audio Twinの次のページ。2人とも同じページを見ているので、**いちばんの手がかり**です。例：",
+    linkA:'hop from（アーティスト1）', linkB:'to（アーティスト2）', sharedN:'トップアーティストが何組同じか', plays:'2人とも◯回以上再生',
+    song:'2人がリピートした曲', artist:'アーティスト',
+    s4:'4. あなたのトップ（任意・ランキング用）', s4h:'Top ArtistsとTop Songsのカードから。',
+    wT:'先にWrappedを開こう', wH:"アプリの**ホームのWrappedバナー**、または**「2026 Wrapped」**で検索。\n**Audio Twinのカード**はTop Artistsのあと、終盤にあります。\nヒント：スクショしておくと便利。ここでの入力は自動保存されます。", wBtn:'Wrappedを開く ↗', top1:'トップアーティスト1位', top2:'トップアーティスト2位', topSong:'トップソング1位',
+    s5:'5. 連絡先', s5h:"Instagramは**強いマッチ（75%以上）**にだけ表示されます。\n**PINを覚えておいてください**：結果を見るときに必要です。",
+    email:'新しいマッチの通知メール', emailH:"90%以上の新しいマッチが現れたら1通だけ送ります。誰にも表示されません。",
+    ig:'あなたのInstagram', igShort:'Instagram', pin:'PINを決める（4〜8桁の数字）',
+    go:'登録してTwinを探す',
+    lookT:'マッチを確認', lookH:"参加者が増えると結果が変わります。数日後にまた見てください。", lookBtn:'確認',
+    boardT:'みんなのトップ', total:n=>`${n}人が登録`, b1:'トップアーティスト1位', b2:'トップアーティスト1位+2位', b3:'トップソング1位', none:'まだデータがありません',
+    foot:"Spotifyとは無関係です。Instagramは強いマッチにだけ表示されます。データは「結果を見る」からいつでも削除できます。",
+    matching:'マッチング中...', looking:'確認中...', saved:"登録しました！参加者が増えると結果が更新されます。", netErr:'接続できませんでした。もう一度お試しください。', loadErr:'読み込めませんでした。あとでお試しください。', loading:'読み込み中...',
+    resT:ig=>`@${ig} のマッチ`, likely:n=>`Twin候補 ${n}人`, cands:n=>`今のところ候補 ${n}人`,
+    empty:"まだマッチはありません。Twinがまだ登録していないのかもしれません。\nこのサイトをシェアして、あとで「結果を見る」を確認してください。",
+    noLoc:'場所の情報なし', yrs:a=>`${a}歳`, joinedP:j=>`${j}に登録`,
+    wBoth:'同じ「connected」ページ', wYou:'あなたのTwin情報と一致', wThem:'相手のTwin情報があなたと一致',
+    locked:'75%未満のためInstagramは非表示', sameTop:(n,a)=>`ほかに${n}人がトップアーティストに${a}を挙げています。`,
+    edit:'情報を編集', del:'情報を削除', delSure:'もう一度押すと削除', deleted:'削除しました。', delErr:'削除できませんでした。あとでお試しください。',
+    shareT:'Twinに見つけてもらおう', shareH:"Twinはこのサイトを知らないかもしれません。見てもらえそうな場所に投稿しよう（英語のほうが伝わりやすいです）：",
+    shareX:'Xに投稿', shareTh:'Threadsに投稿', shareCopy:'テキストをコピー', copied:'コピーしました！', shareNative:'シェア...',
+    lockT:'ランキングはデータが統計的有意性に達すると公開されます。', lockS:'キャリブレーション中…',
+    month:'月'
+});
+T.ko = Object.assign({}, T.en, {
+    twoWay:"✓ 양방향 확인", farNote:"지금까지 가장 가까운 사람, 아직 매치는 아니에요", wBad:"불일치", seekT:"벌써 누군가 나를 찾고 있을까?", seekH:"1번 '나' 항목만 채우면 확인할 수 있어요. 가입 필요 없어요.", seekBtn:"나를 찾는 사람 확인하기", seekNone:"아직 나 같은 사람을 찾는 사람이 없어요. 아래에서 등록해 두면 트윈이 왔을 때 나를 찾을 수 있어요.", seekMore:"아래에서 등록하면 정말 나인지 확인하고 상대의 인스타그램도 볼 수 있어요.", seekNeed:"먼저 도시, 나라, 나이를 입력해 주세요.", ocrBtn:"📷 스크린샷으로 자동 입력", ocrH:"Audio Twin 스크린샷(“close to…”와 “How you're connected”)을 고르세요. 휴대폰 안에서만 읽고 업로드하지 않아요.", ocrRun:"스크린샷 읽는 중…", ocrFail:"글자를 읽지 못했어요. 직접 입력해 주세요.",
+    seekSome:n=>`${n}명이 나 같은 사람을 찾고 있을지도 몰라요!`, seekFrom:c=>`${c}의 누군가`, ocrDone:n=>`${n}칸을 채웠어요. 확인해 주세요.`,
+    title:'진짜 Audio Twin 찾기',
+    sub:"**비슷한 사람이 아니라, 진짜 그 사람.**\n유일한 **양방향 확인** 매칭: 내가 상대의 트윈이고 상대도 나의 트윈일 때만 매치돼요. Wrapped 카드에 나온 정보를 입력하세요.",
+    tabForm:'등록하고 매칭', tabLook:'내 결과', tabBoard:'차트',
+    s1:'1. 나', s1h:"트윈의 Wrapped에는 내가 이렇게 보여요.\n'선택' 칸 말고는 **모두 입력**해 주세요. 오타는 괜찮아요.",
+    myCity:'내 도시', myCountry:'내 나라', age:'나이', sign:'별자리', joined:'Spotify 가입 (월 / 연도)',
+    req:'필수', opt:'선택', fixed:v=>`"${v}"(으)로 자동 수정했어요`,
+    helpT:'내 나이나 가입일이 헷갈린다면? 확인 방법',
+    helpAge:"나이: 생년월일은 Spotify 프로필에서 확인할 수 있어요:",
+    helpJoin1:"가입일(간단): 가장 오래된 “Welcome to Spotify” 이메일.", helpGmail:'Gmail에서 검색',
+    helpJoin2:"가입일(정확): 개인정보 설정 → “데이터 다운로드”. 계정 파일에 생성일이 있어요(며칠 걸려요).",
+    helpUnsure:"잘 모르겠으면 연도만 쓰거나 비워 두세요.",
+    pvT:'개인정보와 안전', coffee:'응원하기', coffeeH:"사람 사이의 진짜 연결을 만드는 걸 만드는 인디 빌더예요.\n트윈을 찾았다면(거의 찾았어도) 커피 한 잔이 계속 만들 힘이 돼요 ☕",
+    remT:'다시 확인 알림', remH:"트윈이 나중에 등록할 수도 있어요. 3일 뒤에 다시 확인해 보세요(PIN 기억하기).", remBtn:'Google 캘린더에 추가',
+    pv1:"**인스타그램은 공개되지 않아요.** 75% 이상 매치된 사람에게만 보여요. 점수는 서버에서 계산해요.",
+    pv2:"그보다 낮은 매치(30% 이상)에는 도시, 나라, 나이, 별자리, 가입일만 보여요. Spotify가 이미 트윈에게 보여 주는 정보예요.",
+    pv3:"데이터는 사이트 운영자만 접근할 수 있는 비공개 데이터베이스에 저장되고, 매칭과 익명 차트에만 써요. 판매하거나 공유하지 않아요. 이메일은 새 매치 알림에만 써요.",
+    pv4:"Spotify나 인스타그램 비밀번호는 절대 묻지 않아요. PIN은 해시로 저장해요. 실제 비밀번호를 PIN으로 쓰지 마세요.",
+    pv5:"**언제든 삭제:** '내 결과' → 인스타그램 + PIN → 삭제. 바로 지워져요.",
+    pv6:"인스타그램 계정은 인증할 수 없으니 믿을 수 있는 매치에게만 연락하세요. Spotify와 관련 없어요.",
+    s2:'2. 나의 트윈 (Spotify에서 옮겨 적기)', s2h:"Audio Twin 카드: “Your audio twin is close to…”",
+    twCity:'트윈의 도시', twCountry:'트윈의 나라',
+    s3:'3. How you\'re connected', s3h:"Audio Twin 다음 페이지. 두 사람 모두 같은 페이지를 보니까 **가장 좋은 단서**예요. 예:",
+    linkA:'hop from (아티스트 1)', linkB:'to (아티스트 2)', sharedN:'겹치는 톱 아티스트 수', plays:'둘 다 ...번 넘게 재생',
+    song:'둘 다 반복해서 들은 곡', artist:'아티스트',
+    s4:'4. 나의 톱 (선택, 차트용)', s4h:'Top Artists와 Top Songs 카드에서.',
+    wT:'먼저 Wrapped를 열어 주세요', wH:"앱 **홈의 Wrapped 배너**를 누르거나 **“2026 Wrapped”**를 검색하세요.\n**Audio Twin 카드**는 Top Artists 다음, 끝부분에 있어요.\n팁: 스크린샷해 두세요. 여기 입력한 내용은 자동 저장돼요.", wBtn:'내 Wrapped 열기 ↗', top1:'톱 아티스트 1위', top2:'톱 아티스트 2위', topSong:'톱 곡 1위',
+    s5:'5. 연락처', s5h:"**강한 매치(75% 이상)**에게만 인스타그램이 보여요.\n**PIN을 기억하세요**: 결과를 볼 때 필요해요.",
+    email:'새 매치 알림 이메일', emailH:"90% 이상 새 매치가 생기면 한 번만 보내요. 누구에게도 보이지 않아요.",
+    ig:'내 인스타그램', igShort:'Instagram', pin:'PIN 정하기 (숫자 4–8자리)',
+    go:'등록하고 트윈 찾기',
+    lookT:'내 매치 확인', lookH:"사람이 늘수록 결과가 바뀌어요. 며칠 뒤에 다시 확인하세요.", lookBtn:'확인',
+    boardT:'모두의 톱', total:n=>`${n}명 등록`, b1:'톱 아티스트 1위', b2:'톱 아티스트 1위 + 2위', b3:'톱 곡 1위', none:'아직 데이터가 없어요',
+    foot:"Spotify와 관련 없어요. 인스타그램은 강한 매치에게만 보여요. '내 결과'에서 언제든 데이터를 삭제할 수 있어요.",
+    matching:'매칭 중...', looking:'확인 중...', saved:"등록 완료! 사람이 늘수록 결과가 업데이트돼요.", netErr:'연결에 실패했어요. 다시 시도해 주세요.', loadErr:'불러오지 못했어요. 나중에 다시 시도해 주세요.', loading:'불러오는 중...',
+    resT:ig=>`@${ig}의 매치`, likely:n=>`유력한 트윈 ${n}명`, cands:n=>`지금까지 후보 ${n}명`,
+    empty:"아직 매치가 없어요. 트윈이 아직 등록하지 않았을 수 있어요.\n이 사이트를 공유하고 나중에 '내 결과'를 확인하세요.",
+    noLoc:'위치 정보 없음', yrs:a=>`${a}세`, joinedP:j=>`${j} 가입`,
+    wBoth:'같은 “connected” 페이지', wYou:'내 트윈 정보와 일치', wThem:'상대의 트윈 정보가 나와 일치',
+    locked:'75% 미만이라 인스타그램 숨김', sameTop:(n,a)=>`${n}명이 더 ${a}을(를) 톱 아티스트로 꼽았어요.`,
+    edit:'내 정보 수정', del:'내 정보 삭제', delSure:'한 번 더 누르면 삭제', deleted:'삭제했어요.', delErr:'삭제하지 못했어요. 나중에 다시 시도해 주세요.',
+    shareT:'트윈이 나를 찾게 도와주세요', shareH:"트윈은 이 사이트를 모를 수 있어요. 볼 만한 곳에 올려 주세요(영어가 더 잘 통해요):",
+    shareX:'X에 올리기', shareTh:'Threads에 올리기', shareCopy:'텍스트 복사', copied:'복사했어요!', shareNative:'공유...',
+    lockT:'차트는 데이터가 통계적 유의성에 도달하면 공개돼요.', lockS:'보정 중…',
+    month:'월'
+});
+const ERR_JA = {
+  '請填 IG 帳號':'Instagramを入力してください。',
+  'PIN 要 4 到 8 位數字':'PINは4〜8桁の数字です。',
+  '請至少填你的國家和 Twin 的國家':'少なくともあなたの国とTwinの国を入力してください。',
+  '這個 IG 已經有人登記了，PIN 不對':'このInstagramは登録済みで、PINが違います。',
+  'IG 或 PIN 不對':'InstagramかPINが違います。',
+  '找不到這個 IG，先填表登記吧':'このInstagramは見つかりません。先に登録してください。'
+};
+const ERR_KO = {
+  '請填 IG 帳號':'인스타그램을 입력해 주세요.',
+  'PIN 要 4 到 8 位數字':'PIN은 숫자 4–8자리예요.',
+  '請至少填你的國家和 Twin 的國家':'최소한 내 나라와 트윈의 나라를 입력해 주세요.',
+  '這個 IG 已經有人登記了，PIN 不對':'이미 등록된 인스타그램이고 PIN이 틀렸어요.',
+  'IG 或 PIN 不對':'인스타그램 또는 PIN이 틀렸어요.',
+  '找不到這個 IG，先填表登記吧':'이 인스타그램을 찾을 수 없어요. 먼저 등록해 주세요.'
+};
+const WHY_JA = {'歌手相同':'同じアーティスト','國家不同':'国','城市不同':'都市','年齡不符':'年齢','星座不同':'星座','加入年份不符':'登録年','串連藝人不同':'つながりアーティスト','歌曲不同':'曲','共同藝人數不符':'共通アーティスト数','播放次數不符':'再生回数','國家':'国','城市':'都市','年齡':'年齢','年齡差 1':'年齢±1','星座':'星座','聽歌時段':'よく聴く時間帯','年齡差 2':'年齢±2','加入年月':'登録年月','加入年份':'登録年','加入年份差 1':'登録年±1','共同藝人數差 1':'共通アーティスト数±1','播放次數相近':'再生回数が近い','共同重播歌曲':'共通のリピート曲','共同藝人數':'共通アーティスト数','播放次數':'再生回数'};
+const WHY_KO = {'歌手相同':'같은 아티스트','國家不同':'나라','城市不同':'도시','年齡不符':'나이','星座不同':'별자리','加入年份不符':'가입 연도','串連藝人不同':'연결 아티스트','歌曲不同':'곡','共同藝人數不符':'겹치는 아티스트 수','播放次數不符':'재생 횟수','國家':'나라','城市':'도시','年齡':'나이','年齡差 1':'나이 ±1','星座':'별자리','聽歌時段':'청취 시간대','年齡差 2':'나이 ±2','加入年月':'가입 연월','加入年份':'가입 연도','加入年份差 1':'가입 연도 ±1','共同藝人數差 1':'겹치는 아티스트 수 ±1','播放次數相近':'재생 횟수 비슷','共同重播歌曲':'함께 반복한 곡','共同藝人數':'겹치는 아티스트 수','播放次數':'재생 횟수'};
+const SIGN_JA = ['おひつじ座','おうし座','ふたご座','かに座','しし座','おとめ座','てんびん座','さそり座','いて座','やぎ座','みずがめ座','うお座'];
+const SIGN_KO = ['양자리','황소자리','쌍둥이자리','게자리','사자자리','처녀자리','천칭자리','전갈자리','사수자리','염소자리','물병자리','물고기자리'];
+const signLabel = i => lang==='es'?SIGN_ES[i]:lang==='ja'?SIGNS[i]+' '+SIGN_JA[i]:lang==='ko'?SIGNS[i]+' '+SIGN_KO[i]:lang==='zh'?SIGNS[i]+' '+SIGN_ZH[i]:SIGNS[i];
+const monthLabel = i => lang==='zh'||lang==='ja'?(i+1)+' 月':lang==='ko'?(i+1)+'월':lang==='es'?MONTH_ES[i]:MONTHS[i];
+const CJK_SEP = () => lang==='zh'||lang==='ja';
 
 let lang = 'en';
-try { const s = localStorage.getItem('at_lang2'); if (s==='zh'||s==='es') lang = s; } catch(e){}
+try { const s = localStorage.getItem('at_lang2'); if (['zh','es','ja','ko'].includes(s)) lang = s; } catch(e){}
 const t = k => T[lang][k];
-const errText = s => lang==='zh' ? s : ((lang==='es'?ERR_ES:ERR_EN)[s] || s);
+const errText = s => lang==='zh' ? s : (({es:ERR_ES,ja:ERR_JA,ko:ERR_KO})[lang]||ERR_EN)[s] || s;
 const whyText = s => {
   if (lang==='zh') return s;
   const m = /^串連藝人 (\d) 位相同$/.exec(s);
   if (lang==='es') return m ? `${m[1]} artista${m[1]==='1'?'':'s'} de conexión coincide${m[1]==='1'?'':'n'}` : (WHY_ES[s] || s);
+  if (lang==='ja') return m ? `つながりアーティスト${m[1]}組が一致` : (WHY_JA[s] || s);
+  if (lang==='ko') return m ? `연결 아티스트 ${m[1]}명 일치` : (WHY_KO[s] || s);
   return m ? `${m[1]} linking artist${m[1]==='1'?'':'s'} match` : (WHY_EN[s] || s);
 };
 
@@ -440,8 +580,8 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(n => { const v = t(n.dataset.i); if (typeof v !== 'string') return; if (v.includes('**')) n.innerHTML = v.replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); else n.textContent = v; });
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang===lang));
   document.querySelectorAll('label.req,label.opt').forEach(l => { const sp=l.querySelector('span[data-i]'); if(!sp) return; let g=l.querySelector('.tag'); if(!g){ g=el('span'); sp.after(g); } const r=l.classList.contains('req'); g.className='tag o'; g.style.display=r?'none':''; g.textContent=t('opt'); });
-  document.querySelectorAll('.signs').forEach(s => { const v=s.value; s.innerHTML = '<option value="">—</option>' + SIGNS.map((x,i)=>`<option value="${x}">${lang==='es'?SIGN_ES[i]:x}${lang==='zh'?' '+SIGN_ZH[i]:''}</option>`).join(''); s.value=v; });
-  document.querySelectorAll('.months').forEach(s => { const v=s.value; s.innerHTML = `<option value="">${t('month')}</option>` + MONTHS.map((x,i)=>`<option value="${x}">${lang==='zh'?(i+1)+' 月':lang==='es'?MONTH_ES[i]:x}</option>`).join(''); s.value=v; });
+  document.querySelectorAll('.signs').forEach(s => { const v=s.value; s.innerHTML = '<option value="">—</option>' + SIGNS.map((x,i)=>`<option value="${x}">${signLabel(i)}</option>`).join(''); s.value=v; });
+  document.querySelectorAll('.months').forEach(s => { const v=s.value; s.innerHTML = `<option value="">${t('month')}</option>` + MONTHS.map((x,i)=>`<option value="${x}">${monthLabel(i)}</option>`).join(''); s.value=v; });
   paintCoffee();
   if (lastRes) renderResult(lastRes, lastPin, true);
   if (!$('#tab-board').hidden) loadBoard();
@@ -523,10 +663,11 @@ document.querySelectorAll('#f input').forEach(inp => {
   });
 });
 
+const API_V2 = 'https://audiotwin-matcher.vercel.app/api/rpc';
 const API = 'https://script.google.com/macros/s/AKfycbzRvgxll-s9opCcejyw81qdjbk2Qc524I2xV2JNjxa8gDQLSpX9Xf0CVucOFe_Dvppn6g/exec';
 const call = (fn, arg) => (window.google && google.script && google.script.run)
   ? new Promise((ok, bad) => { google.script.run.withSuccessHandler(ok).withFailureHandler(bad)[fn](arg); })
-  : fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, arg})})
+  : fetch(API_V2 || API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, arg})})
       .then(r => r.json()).then(j => { if (j.e) throw new Error(j.e); return j.r; });
 
 function show(tab){
@@ -590,19 +731,23 @@ function renderResult(res, pin, quiet){
   const cb = coffeeBox(); if (cb) card.append(cb);
   if(!res.matches.length) card.append(el('p','empty',t('empty')));
   res.matches.forEach(m=>{
-    const row = el('div','match');
+    const row = el('div','match'+(m.far?' far':''));
     const r = el('div'); r.innerHTML = ring(m.pct); row.append(r);
     const body = el('div');
     body.append(el('div','loc', [m.who.city, m.who.country].filter(Boolean).join(', ') || t('noLoc')));
     const i = SIGNS.indexOf(m.who.sign);
-    const facts = [m.who.age && t('yrs')(m.who.age), m.who.sign && ((lang==='es'&&i>=0?SIGN_ES[i]:m.who.sign)+(lang==='zh'&&i>=0?' '+SIGN_ZH[i]:'')), m.who.joined && t('joinedP')(m.who.joined)].filter(Boolean).join(' · ');
+    const facts = [m.who.age && t('yrs')(m.who.age), m.who.sign && (i>=0?signLabel(i):m.who.sign), m.who.joined && t('joinedP')(m.who.joined)].filter(Boolean).join(' · ');
     body.append(el('div','facts', facts));
+    if(m.twoWay) body.append(el('span','badge2', t('twoWay')));
+    if(m.far) body.append(el('div','farnote', t('farNote')));
     const lines = el('div','why');
     [['b',t('wBoth'),m.why.both],['y',t('wYou'),m.why.you],['t',t('wThem'),m.why.them]].forEach(([c,label,l])=>{
       if(!l || !l.length) return;
-      const ln = el('div','wl'); ln.append(el('span','dot '+c), el('b',null,label+(lang==='zh'?'：':': ')), document.createTextNode(l.map(whyText).join(lang==='zh'?'、':', ')));
+      const ln = el('div','wl'); ln.append(el('span','dot '+c), el('b',null,label+(CJK_SEP()?'：':': ')), document.createTextNode(l.map(whyText).join(CJK_SEP()?'、':', ')));
       lines.append(ln);
     });
+    const bad = m.bad ? [...new Set([].concat(m.bad.both||[], m.bad.you||[], m.bad.them||[]))] : [];
+    if(bad.length){ const ln = el('div','wl'); ln.append(el('span','dot x'), el('b',null,t('wBad')+(CJK_SEP()?'：':': ')), document.createTextNode(bad.map(whyText).join(CJK_SEP()?'、':', '))); lines.append(ln); }
     body.append(lines);
     if(m.likely && m.ig){
       const a = el('a','ig','IG @'+m.ig);
@@ -612,7 +757,7 @@ function renderResult(res, pin, quiet){
     } else body.append(el('span','locked',t('locked')));
     row.append(body); card.append(row);
   });
-  if(res.data.top1 && res.sameTop>1 && !(res.board && (res.board.locked || (res.board.total||0) < BOARD_MIN))) card.append(el('p','hint', t('sameTop')(Math.max(0,res.sameTop-1), res.data.top1)));
+  if(res.data.top1 && res.sameTop>1 && res.board && !res.board.locked && (res.board.total||0) >= BOARD_MIN) card.append(el('p','hint', t('sameTop')(Math.max(0,res.sameTop-1), res.data.top1)));
   if(!likely) card.append(shareBox(res.data));
   card.append(remindBox(res.ig));
   const tools = el('div'); tools.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:14px';
@@ -635,6 +780,62 @@ function fill(d, ig, pin){
   $('#ig').value = ig; $('#pin').value = pin || '';
 }
 
+
+// 有人在找我嗎？
+$('#seekBtn').addEventListener('click', async ()=>{
+  const out = $('#seekRes'); out.innerHTML='';
+  document.querySelectorAll('#f input').forEach(i => { i.value = tidy(i); });
+  const f = Object.fromEntries(new FormData($('#f')).entries());
+  if(!f.my_country || !f.my_city || !f.my_age){ out.textContent = t('seekNeed'); return; }
+  out.textContent = t('looking');
+  try{
+    const r = await call('api_seek', {my_city:f.my_city,my_country:f.my_country,my_age:f.my_age,my_sign:f.my_sign,my_joined_m:f.my_joined_m,my_joined_y:f.my_joined_y,link_a:f.link_a,link_b:f.link_b});
+    out.innerHTML='';
+    if(!r || !r.ok){ out.textContent = r ? errText(r.err) : t('netErr'); return; }
+    if(!r.count){ out.textContent = t('seekNone'); return; }
+    const h = el('p'); h.append(el('b',null,t('seekSome')(r.count))); out.append(h);
+    r.top.forEach(x=>{ const ln = el('div','wl'); ln.append(el('span','dot b'), document.createTextNode(x.pct+'% · '+t('seekFrom')([x.from.city,x.from.country].filter(Boolean).join(', ')))); out.append(ln); });
+    out.append(el('p','hint',t('seekMore')));
+  }catch(e){ out.textContent = t('netErr'); }
+});
+
+// 截圖自動填表：在裝置上用 Tesseract 讀字，不上傳
+let tessP = null;
+function loadTess(){
+  if(!tessP) tessP = new Promise((ok,bad)=>{ const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'; sc.onload=()=>ok(window.Tesseract); sc.onerror=bad; document.head.append(sc); });
+  return tessP;
+}
+function parseWrapped(raw){
+  const txt = raw.replace(/[’‘]/g,"'").replace(/\r/g,'');
+  const flat = txt.replace(/\s+/g,' ');
+  const out = {};
+  let m = /close to\s+([\s\S]+?)\n\s*(?:Age|Star sign|Usually)/i.exec(txt);
+  if(m){ const loc = m[1].replace(/\s+/g,' ').trim().replace(/[.]$/,''); const k = loc.lastIndexOf(','); if(k>0){ out.tw_city = loc.slice(0,k).trim(); out.tw_country = loc.slice(k+1).trim(); } else out.tw_city = loc; }
+  m = /Age[\s\S]{0,40}?\n\s*(\d{1,2})\b/i.exec(txt); if(m) out.tw_age = m[1];
+  const sg = SIGNS.find(x => new RegExp('\\b'+x+'\\b','i').test(flat)); if(sg) out.tw_sign = sg;
+  m = new RegExp('\\b('+MONTHS.join('|')+')\\s+(\\d{4})\\b','i').exec(flat);
+  if(m){ out.tw_joined_m = MONTHS.find(x=>x.toLowerCase()===m[1].toLowerCase()); out.tw_joined_y = m[2]; }
+  m = /hop from\s+(.+?)\s+to\s+(.+?)\s+without/i.exec(flat); if(m){ out.link_a = m[1].trim(); out.link_b = m[2].trim(); }
+  m = /(\d+)\s+of your top artists/i.exec(flat); if(m) out.shared_n = m[1];
+  m = /played\s+(.+?)\s+by\s+(.+?)\s+more than\s+(\d+)/i.exec(flat); if(m){ out.song = m[1].trim(); out.song_artist = m[2].trim(); out.song_plays = m[3]; }
+  return out;
+}
+$('#ocrBtn').addEventListener('click', ()=> $('#ocrFile').click());
+$('#ocrFile').addEventListener('change', async ev=>{
+  const files = [...ev.target.files]; if(!files.length) return;
+  const msg = $('#ocrMsg'); msg.className='msg'; msg.textContent = t('ocrRun');
+  try{
+    const T_ = await loadTess();
+    let text = '';
+    for(const f of files){ const r = await T_.recognize(f, 'eng'); text += '\n' + r.data.text; }
+    const got = parseWrapped(text); let n = 0;
+    Object.entries(got).forEach(([k,v])=>{ const i = document.getElementById(k); if(!i || !v) return; i.value = v; if(i.tagName==='INPUT') i.value = tidy(i); n++; });
+    saveDraft();
+    msg.textContent = n ? t('ocrDone')(n) : t('ocrFail');
+    if(n) document.getElementById('tw_city').scrollIntoView({behavior:'smooth', block:'center'});
+  }catch(e){ msg.className='msg err'; msg.textContent = t('ocrFail'); }
+  ev.target.value='';
+});
 
 // 草稿自動保存：切去 Spotify 再回來不會不見（PIN 不存）
 const DRAFT_KEY = 'at_draft';

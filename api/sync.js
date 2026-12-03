@@ -10,7 +10,10 @@ module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, x-sync-token');
   if (req.method === 'OPTIONS') return res.status(204).end();
   const tok = process.env.SYNC_TOKEN || '';
-  if (!tok || req.headers['x-sync-token'] !== tok) return res.status(401).json({ e: 'unauthorized' });
+  // Vercel 每小時的排程只做補漏（gap），重複執行也無害
+  const cron = req.method === 'GET' && /vercel-cron/i.test(req.headers['user-agent'] || '');
+  if (!cron && (!tok || req.headers['x-sync-token'] !== tok)) return res.status(401).json({ e: 'unauthorized' });
+  if (cron) req.query = Object.assign({}, req.query, { mode: 'gap' });
   try {
     const payload = JSON.stringify({ t: Date.now() });
     const r = await fetch(APPS_SCRIPT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
