@@ -78,7 +78,7 @@ input:focus,select:focus{outline:2px solid var(--lime);outline-offset:1px;border
 .bar .t span{position:relative}
 .legend{font-size:13px;color:var(--mute);margin-top:6px}
 footer{color:var(--mute);font-size:13px;margin-top:22px;line-height:1.6}
-@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}header svg{width:64px;height:64px}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid>label:not(.sm){grid-column:1/-1}header svg{width:64px;height:64px}}
 
 .top{display:flex;justify-content:flex-end;margin-bottom:6px}
 .lockbox{text-align:center;padding:28px 12px}.lockbox .ico{font-size:30px}.lockbox p{margin:10px 0 4px}.calib{height:6px;border-radius:9px;background:#2a2a2a;overflow:hidden;max-width:260px;margin:14px auto 6px}.calib i{display:block;height:100%;width:35%;border-radius:9px;background:linear-gradient(90deg,var(--lime),#ff7ab6);animation:calib 1.6s ease-in-out infinite}@keyframes calib{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
@@ -88,6 +88,7 @@ footer{color:var(--mute);font-size:13px;margin-top:22px;line-height:1.6}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);cursor:pointer}.chk input{width:20px;height:20px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--lime)}
 .wave{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.wave h3{margin:0 0 4px}.wv{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}.wv .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.wv .chips span{background:#24203a;color:#d9ccff;border-radius:999px;padding:3px 10px;font-size:13px}
 .faq details{border-top:1px solid var(--line);padding:10px 0}.faq summary{cursor:pointer;font-weight:600}.faq details p{margin:8px 0 0;color:var(--mute)}
+input::placeholder{color:#5c5c5c;font-style:italic;opacity:1}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{background:none;border:0;color:var(--mute);font:inherit;font-size:14px;padding:6px 12px;cursor:pointer;min-height:36px;white-space:nowrap}
 @media (max-width:440px){.lang button{font-size:13px;padding:6px 8px}}
@@ -114,8 +115,8 @@ a.wbtn{display:inline-flex;align-items:center;gap:8px;background:#1ed760;color:#
 .wcard{border-color:#1ed760}
 .hint,.help li,.empty,header p{white-space:pre-line}
 .hint b,.sub b,.help li b{color:var(--ink);font-weight:700}
-details.help{margin:0 0 12px;font-size:14px;color:var(--mute);background:#1d2410;border:1px solid var(--lime);border-radius:10px;padding:10px 12px}
-details.help summary{cursor:pointer;color:var(--lime);font-weight:700;font-size:15px}
+details.help{margin:0 0 12px;font-size:14px;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+details.help summary{cursor:pointer;color:var(--mute);font-weight:500;font-size:14px}
 details.help ul{margin:8px 0 2px;padding-left:20px}
 details.help li{margin:4px 0}
 details.help a{color:var(--lime)}
@@ -180,8 +181,8 @@ details.help a{color:var(--lime)}
     <div class="grid">
       <label class="req"><span data-i="myCity"></span><input id="my_city" name="my_city" class="nm" list="cities" placeholder="London" required></label>
       <label class="req"><span data-i="myCountry"></span><input id="my_country" name="my_country" class="ctry" list="countries" placeholder="United Kingdom" required></label>
-      <label class="opt"><span data-i="age"></span><input id="my_age" name="my_age" class="dg" inputmode="numeric" placeholder="27"></label>
-      <label class="opt"><span data-i="sign"></span><select id="my_sign" name="my_sign" class="signs"></select></label>
+      <label class="sm opt"><span data-i="age"></span><input id="my_age" name="my_age" class="dg" inputmode="numeric" placeholder="27"></label>
+      <label class="sm opt"><span data-i="sign"></span><select id="my_sign" name="my_sign" class="signs"></select></label>
       <label class="opt full"><span data-i="joined"></span><span class="row2"><select id="my_joined_m" name="my_joined_m" class="months"></select><input id="my_joined_y" name="my_joined_y" class="yr" inputmode="numeric" placeholder="2016"></span></label>
     </div>
     <div class="seek"><h3 data-i="seekT"></h3><p class="hint" data-i="seekH"></p><button type="button" class="ghost2" id="seekBtn" data-i="seekBtn"></button><div class="seekres" id="seekRes" role="status"></div></div>
@@ -193,8 +194,8 @@ details.help a{color:var(--lime)}
     <div class="grid">
       <label class="req"><span data-i="twCity"></span><input id="tw_city" name="tw_city" class="nm" list="cities" placeholder="Seoul" required></label>
       <label class="req"><span data-i="twCountry"></span><input id="tw_country" name="tw_country" class="ctry" list="countries" placeholder="South Korea" required></label>
-      <label class="opt"><span data-i="age"></span><input id="tw_age" name="tw_age" class="dg" inputmode="numeric" placeholder="29"></label>
-      <label class="opt"><span data-i="sign"></span><select id="tw_sign" name="tw_sign" class="signs"></select></label>
+      <label class="sm opt"><span data-i="age"></span><input id="tw_age" name="tw_age" class="dg" inputmode="numeric" placeholder="29"></label>
+      <label class="sm opt"><span data-i="sign"></span><select id="tw_sign" name="tw_sign" class="signs"></select></label>
       <label class="opt full"><span data-i="joined"></span><span class="row2"><select id="tw_joined_m" name="tw_joined_m" class="months"></select><input id="tw_joined_y" name="tw_joined_y" class="yr" inputmode="numeric" placeholder="2014"></span></label>
     </div>
   </section>
@@ -205,8 +206,8 @@ details.help a{color:var(--lime)}
     <div class="grid">
       <label class="opt"><span data-i="linkA"></span><input id="link_a" name="link_a" class="nm" placeholder="Taylor Swift"></label>
       <label class="opt"><span data-i="linkB"></span><input id="link_b" name="link_b" class="nm" placeholder="Billie Eilish"></label>
-      <label class="opt"><span data-i="sharedN"></span><input id="shared_n" name="shared_n" class="dg" inputmode="numeric" placeholder="10"></label>
-      <label class="opt"><span data-i="plays"></span><input id="song_plays" name="song_plays" class="dg" inputmode="numeric" placeholder="20"></label>
+      <label class="sm opt"><span data-i="sharedN"></span><input id="shared_n" name="shared_n" class="dg" inputmode="numeric" placeholder="10"></label>
+      <label class="sm opt"><span data-i="plays"></span><input id="song_plays" name="song_plays" class="dg" inputmode="numeric" placeholder="20"></label>
       <label class="opt"><span data-i="song"></span><input id="song" name="song" class="nm" placeholder="Espresso"></label>
       <label class="opt"><span data-i="artist"></span><input id="song_artist" name="song_artist" class="nm" placeholder="Sabrina Carpenter"></label>
     </div>
@@ -216,8 +217,8 @@ details.help a{color:var(--lime)}
     <h2 data-i="s4"></h2>
     <p class="hint" data-i="s4h"></p>
     <div class="grid">
-      <label class="opt"><span data-i="top1"></span><input id="top1" name="top1" class="nm" placeholder="The Weeknd"></label>
-      <label class="opt"><span data-i="top2"></span><input id="top2" name="top2" class="nm" placeholder="SZA"></label>
+      <label class="sm opt"><span data-i="top1"></span><input id="top1" name="top1" class="nm" placeholder="The Weeknd"></label>
+      <label class="sm opt"><span data-i="top2"></span><input id="top2" name="top2" class="nm" placeholder="SZA"></label>
       <label class="opt full"><span data-i="topSong"></span><input id="top_song" name="top_song" class="nm" placeholder="Blinding Lights"></label>
     </div>
   </section>
@@ -296,12 +297,12 @@ const COUNTRIES = ['Taiwan','Hong Kong','Macau','China','Japan','South Korea','S
 
 const T = {
   en: {
-    twoWay:"✓ Two-way verified", farNote:"Closest so far, not a match yet", wBad:"Doesn't match", seekT:"Is anyone already looking for you?", seekH:"Fill in section 1 (\"You\"), then check. No sign-up needed.", seekBtn:"Check who's looking for me", seekNone:"Nobody is looking for someone like you yet. Sign up below so your twin finds you when they join.", seekMore:"Sign up below to confirm it's you and see their Instagram.", seekNeed:"Fill in your city and country first.", ocrBtn:"📷 Fill from screenshots", ocrH:"Pick your Audio Twin screenshots (\"close to…\" and \"How you're connected\"). They are read on your phone, never uploaded.", ocrRun:"Reading screenshots…", ocrFail:"Couldn't read the text. Please type it in.",
+    twoWay:"✓ Two-way verified", farNote:"Closest so far, not a match yet", wBad:"Doesn't match", seekT:"Is anyone already looking for you?", seekH:"Fill in section 1 (\"You\"), then check. No sign-up needed.", seekBtn:"Check who's looking for me", seekNone:"Nobody is looking for someone like you yet. Sign up below so your twin finds you when they join.", seekMore:"Sign up below to confirm it's you and see their Instagram.", seekNeed:"Fill in your city and country first.", ocrBtn:"📷 Fill from screenshots", ocrH:'Pick the 2 screenshots ("close to…" and "How you\'re connected"). Read on your phone, never uploaded.', ocrRun:"Reading screenshots…", ocrFail:"Couldn't read the text. Please type it in.",
     seekSome:n=>`${n} ${n===1?'person is':'people are'} looking for someone like you!`, seekFrom:c=>`Someone in ${c}`, ocrDone:n=>`Filled ${n} boxes. Please check them.`,
-    title:'Find your actual Audio Twin', faqT:'Audio Twin FAQ', q1:'How do I find my Spotify Audio Twin?', a1:'Spotify Wrapped 2026 shows your Audio Twin\'s city, country, age and star sign, plus a "How you\'re connected" page, but never their name. Enter what your Wrapped showed here (or fill it from your screenshots). When your twin does the same, Audio Twin Matcher finds you both.', q2:'Who is my Spotify Audio Twin?', a2:"Your Audio Twin is a real listener, usually in another country, whose taste Spotify found closest to yours. Spotify doesn't reveal who it is. This site helps you find the actual person.", q3:'How can I contact my Audio Twin?', a3:"Sign up with your Instagram. When a two-way verified match scores 75% or higher, you both see each other's Instagram. You can also leave an email to get one alert when a new strong match signs up.", q4:'What does "two-way verified" mean?', a4:'We check both directions: what your Wrapped showed must match them, and what their Wrapped showed must match you. Only then is it called your Audio Twin, so you get the actual person, not just someone similar.', q5:'What are Echoes?', a5:"Echoes are listeners who love the same artists you do, even if Spotify didn't pair you. Even before your twin joins, you can meet people with the same music taste.", q6:'How is this different from other Audio Twin finders?', a6:"If you've tried other Audio Twin finders such as Find My Audio Twin or Meet My Audio Twin, the difference here is two-way verification, artist names that match across languages (周杰倫 = Jay Chou), typo tolerance, Echoes, and 5 languages. You can try more than one; the more places you're listed, the better your chances.", q7:'Is it free and safe?', a7:'Free, no login, and we never ask for your Spotify password. Your Instagram is only shown to strong matches, and you can delete your data anytime. Not affiliated with Spotify.', moreTip:"💡 Optional boxes aren't required, but the more you fill in, the higher your match accuracy.", inApp:'For the best experience, open this page in your browser (Safari or Chrome).', inAppCopy:'Copy link', inAppHow:'Tap ⋯ at the top right → "Open in browser"', boost:'🚀 Every new listener makes matching sharper. Share it: your Audio Twin might be searching for you right now!',
-    sub:"**Not just a match. Your actual Audio Twin.**\nTwo ways to connect: find your **two-way verified** Audio Twin, and meet your **Echoes**, listeners who love the same artists you do. Even if your twin hasn't joined yet, you won't leave empty-handed.", s4:'4. Your top artists (for Echoes)', s4h:'From your Top Artists and Top Songs cards. Used to find your Echoes.', waveT:'〰️ Echoes', waveH:'Not your Wrapped twin, but they love the same artists you do.', waveLock:'Echoes unlock once the data reaches statistical significance.', waveNone:'No Echoes yet. Add your top artists to improve it.', waveHidden:'Instagram shows when you both allow it.', waveOk:'Let my Echoes (people who love the same artists) see my Instagram',
+    title:'Find your actual Audio Twin', eg:'e.g. ', faqT:'Audio Twin FAQ', q1:'How do I find my Spotify Audio Twin?', a1:'Spotify Wrapped 2026 shows your Audio Twin\'s city, country, age and star sign, plus a "How you\'re connected" page, but never their name. Enter what your Wrapped showed here (or fill it from your screenshots). When your twin does the same, Audio Twin Matcher finds you both.', q2:'Who is my Spotify Audio Twin?', a2:"Your Audio Twin is a real listener, usually in another country, whose taste Spotify found closest to yours. Spotify doesn't reveal who it is. This site helps you find the actual person.", q3:'How can I contact my Audio Twin?', a3:"Sign up with your Instagram. When a two-way verified match scores 75% or higher, you both see each other's Instagram. You can also leave an email to get one alert when a new strong match signs up.", q4:'What does "two-way verified" mean?', a4:'We check both directions: what your Wrapped showed must match them, and what their Wrapped showed must match you. Only then is it called your Audio Twin, so you get the actual person, not just someone similar.', q5:'What are Echoes?', a5:"Echoes are listeners who love the same artists you do, even if Spotify didn't pair you. Even before your twin joins, you can meet people with the same music taste.", q6:'How is this different from other Audio Twin finders?', a6:"If you've tried other Audio Twin finders such as Find My Audio Twin or Meet My Audio Twin, the difference here is two-way verification, artist names that match across languages (周杰倫 = Jay Chou), typo tolerance, Echoes, and 5 languages. You can try more than one; the more places you're listed, the better your chances.", q7:'Is it free and safe?', a7:'Free, no login, and we never ask for your Spotify password. Your Instagram is only shown to strong matches, and you can delete your data anytime. Not affiliated with Spotify.', moreTip:"💡 Optional boxes aren't required, but the more you fill in, the higher your match accuracy.", inApp:'For the best experience, open this page in your browser (Safari or Chrome).', inAppCopy:'Copy link', inAppHow:'Tap ⋯ at the top right → "Open in browser"', boost:'🚀 Every new listener makes matching sharper. Your twin might be looking for you right now!',
+    sub:'**Not just a match. Your actual Audio Twin.**\n🎯 Find your Audio Twin, **two-way verified**.\n〰️ Meet your **Echoes**: listeners who love the same artists.', s4:'4. Your top artists (for Echoes)', s4h:'From your Top Artists and Top Songs cards. Used to find your Echoes.', waveT:'〰️ Echoes', waveH:'Not your Wrapped twin, but they love the same artists you do.', waveLock:'Echoes unlock once the data reaches statistical significance.', waveNone:'No Echoes yet. Add your top artists to improve it.', waveHidden:'Instagram shows when you both allow it.', waveOk:'Let my Echoes (people who love the same artists) see my Instagram',
     tabForm:'Sign up & match', tabLook:'My results', tabBoard:'Top charts',
-    s1:'1. You', s1h:"This is how your twin sees you in their Wrapped.\n**Fill in everything** except boxes marked Optional. Typos are OK.",
+    s1:'1. You', s1h:'How your twin sees you in their Wrapped. Only **city and country** are required. Typos are OK.',
     myCity:'Your city', myCountry:'Your country', age:'Age', sign:'Star sign', joined:'Joined Spotify (month / year)',
     req:'Required', opt:'Optional', fixed:v=>`Auto-corrected to "${v}"`,
     helpT:'Not sure of your own age or join date? How to check',
@@ -320,11 +321,11 @@ const T = {
     pv6:"We can't verify Instagram accounts, so only message matches you trust. Not affiliated with Spotify.",
     s2:'2. Your twin (copy from Spotify)', s2h:"The Audio Twin card: \"Your audio twin is close to…\"",
     twCity:'Twin\'s city', twCountry:'Twin\'s country',
-    s3:'3. How you\'re connected', s3h:"The next Audio Twin page. You both see the same one, so it's **the best clue**. Example:",
+    s3:'3. How you\'re connected', s3h:"The next Audio Twin page. You both see the same one, so it's **the best clue**. Copy the bold words.",
     linkA:'hop from (artist 1)', linkB:'to (artist 2)', sharedN:'How many top artists are the same', plays:'Both played it more than ... times',
     song:'Song you both replayed', artist:'Artist',
     
-    wT:'Open your Wrapped first', wH:"In the app: the **Wrapped banner on Home**, or search **\"2026 Wrapped\"**.\n**Audio Twin cards** are near the end, after Top Artists.\nTip: screenshot them. Your answers here save as you type.", wBtn:'Open my Wrapped ↗', top1:'Top artist #1', top2:'Top artist #2', topSong:'Top song #1',
+    wT:'Open your Wrapped first', wH:'Home → **Wrapped banner** (or search **"2026 Wrapped"**). The **Audio Twin** pages come after Top Artists. Screenshot them, then let us read them for you.', wBtn:'Open my Wrapped ↗', top1:'Top artist #1', top2:'Top artist #2', topSong:'Top song #1',
     s5:'5. Contact', s5h:"Only **strong matches (75%+)** see your Instagram.\n**Remember your PIN**: you need it to check results.",
     email:'Email for new-match alerts', emailH:"One email when someone new matches you at 90%+. Never shown to anyone.",
     ig:'Your Instagram', igShort:'Instagram', pin:'Choose a PIN (4–8 digits)',
@@ -346,12 +347,12 @@ const T = {
     month:'Month', err:{}
   },
   zh: {
-    twoWay:"✓ 雙向驗證", farNote:"目前最接近的人，還不算配對", wBad:"對不上", seekT:"有人已經在找你了嗎？", seekH:"填好第 1 區「你自己」就能查，不用登記。", seekBtn:"查查有沒有人在找我", seekNone:"目前還沒有人在找像你這樣的人。在下面登記，你的 Twin 一來就找得到你。", seekMore:"在下面登記，就能確認是不是你，並看到對方的 IG。", seekNeed:"請先填你的城市和國家。", ocrBtn:"📷 用截圖自動填", ocrH:"選你的 Audio Twin 截圖（「close to…」和「How you're connected」那兩張）。只在你的手機上讀取，不會上傳。", ocrRun:"讀取截圖中…", ocrFail:"讀不到文字，請手動填寫。",
+    twoWay:"✓ 雙向驗證", farNote:"目前最接近的人，還不算配對", wBad:"對不上", seekT:"有人已經在找你了嗎？", seekH:"填好第 1 區「你自己」就能查，不用登記。", seekBtn:"查查有沒有人在找我", seekNone:"目前還沒有人在找像你這樣的人。在下面登記，你的 Twin 一來就找得到你。", seekMore:"在下面登記，就能確認是不是你，並看到對方的 IG。", seekNeed:"請先填你的城市和國家。", ocrBtn:"📷 用截圖自動填", ocrH:"選那 2 張截圖（「close to…」和「How you're connected」）。只在你手機上讀取，不會上傳。", ocrRun:"讀取截圖中…", ocrFail:"讀不到文字，請手動填寫。",
     seekSome:n=>`有 ${n} 個人可能正在找你！`, seekFrom:c=>`來自 ${c} 的人`, ocrDone:n=>`已填好 ${n} 格，請檢查一下。`,
-    title:'找到真正的 Audio Twin', faqT:'Audio Twin 常見問題', q1:'怎麼找到我的 Spotify Audio Twin？', a1:"Spotify Wrapped 2026 會告訴你 Audio Twin 的城市、國家、年齡和星座，還有一頁「How you're connected」，但不會告訴你是誰。把 Wrapped 給你的資料填進來（或用截圖自動填），對方也填的話，Audio Twin Matcher 就會把你們配起來。", q2:'我的 Spotify Audio Twin 是誰？', a2:'Audio Twin（音樂雙胞胎）是一位真實的聽眾，通常在另一個國家，是 Spotify 覺得聽歌品味最接近你的人。Spotify 不會公開是誰，這個網站幫你找到本人。', q3:'怎麼聯絡我的 Audio Twin？', a3:'用 IG 登記。雙向驗證配對分數達 75% 以上時，你們會互相看到對方的 IG。也可以留 Email，有新的高分配對時寄一封通知給你。', q4:'「雙向驗證」是什麼意思？', a4:'我們兩個方向都檢查：你的 Wrapped 顯示的資料要符合對方，對方 Wrapped 顯示的也要符合你。兩邊都對上才算你的 Audio Twin，找到的是本人，不只是很像的人。', q5:'「回聲」是什麼？', a5:'回聲是和你喜歡同樣藝人的人，就算 Spotify 沒有把你們配在一起。Twin 還沒來之前，也能先認識同樣品味的人。', q6:'這裡和其他 Audio Twin 配對網站有什麼不同？', a6:'如果你用過 Find My Audio Twin、Meet My Audio Twin 等其他找 Twin 的網站，這裡的不同在於雙向驗證、跨語言藝人名比對（周杰倫 = Jay Chou）、打錯字也配得到、回聲，以及五種語言。多登記幾個地方也沒關係，曝光越多越容易找到。', q7:'免費嗎？安全嗎？', a7:'免費、不用登入，也不會要你的 Spotify 密碼。IG 只給高分配對看，資料隨時可以刪除。本站與 Spotify 無關。', moreTip:'💡 選填的可以不填，但填得越完整，配對準確度越高。', inApp:'建議用瀏覽器開啟（Safari 或 Chrome），體驗最順。', inAppCopy:'複製連結', inAppHow:'點右上角 ⋯ →「在瀏覽器開啟」', boost:'🚀 每多一個人加入，配對就更準。分享出去，你的 Audio Twin 可能正在找你！',
-    sub:'**不是像你的人，是真正的那一位。**\n兩種連結：找到**雙向驗證**的 Audio Twin，也聽見你的**回聲**：喜歡同樣藝人的人。就算 Twin 還沒來，也不會空手而回。', s4:'4. 你的 Top 藝人（用來找回聲）', s4h:'從 Top Artists 和 Top Songs 卡片抄。用來找你的回聲。', waveT:'〰️ 回聲', waveH:'不是 Wrapped 配給你的那位，但和你喜歡同樣的藝人。', waveLock:'回聲將在數據達到統計顯著性後解鎖。', waveNone:'目前還沒有回聲。補上你的 Top 藝人，會更容易找到。', waveHidden:'雙方都同意後才會顯示 IG。', waveOk:'讓我的回聲（喜歡同樣藝人的人）看到我的 IG',
+    title:'找到真正的 Audio Twin', eg:'例：', faqT:'Audio Twin 常見問題', q1:'怎麼找到我的 Spotify Audio Twin？', a1:"Spotify Wrapped 2026 會告訴你 Audio Twin 的城市、國家、年齡和星座，還有一頁「How you're connected」，但不會告訴你是誰。把 Wrapped 給你的資料填進來（或用截圖自動填），對方也填的話，Audio Twin Matcher 就會把你們配起來。", q2:'我的 Spotify Audio Twin 是誰？', a2:'Audio Twin（音樂雙胞胎）是一位真實的聽眾，通常在另一個國家，是 Spotify 覺得聽歌品味最接近你的人。Spotify 不會公開是誰，這個網站幫你找到本人。', q3:'怎麼聯絡我的 Audio Twin？', a3:'用 IG 登記。雙向驗證配對分數達 75% 以上時，你們會互相看到對方的 IG。也可以留 Email，有新的高分配對時寄一封通知給你。', q4:'「雙向驗證」是什麼意思？', a4:'我們兩個方向都檢查：你的 Wrapped 顯示的資料要符合對方，對方 Wrapped 顯示的也要符合你。兩邊都對上才算你的 Audio Twin，找到的是本人，不只是很像的人。', q5:'「回聲 Echoes」是什麼？', a5:'回聲是和你喜歡同樣藝人的人，就算 Spotify 沒有把你們配在一起。Twin 還沒來之前，也能先認識同樣品味的人。', q6:'這裡和其他 Audio Twin 配對網站有什麼不同？', a6:'如果你用過 Find My Audio Twin、Meet My Audio Twin 等其他找 Twin 的網站，這裡的不同在於雙向驗證、跨語言藝人名比對（周杰倫 = Jay Chou）、打錯字也配得到、回聲，以及五種語言。多登記幾個地方也沒關係，曝光越多越容易找到。', q7:'免費嗎？安全嗎？', a7:'免費、不用登入，也不會要你的 Spotify 密碼。IG 只給高分配對看，資料隨時可以刪除。本站與 Spotify 無關。', moreTip:'💡 選填的可以不填，但填得越完整，配對準確度越高。', inApp:'建議用瀏覽器開啟（Safari 或 Chrome），體驗最順。', inAppCopy:'複製連結', inAppHow:'點右上角 ⋯ →「在瀏覽器開啟」', boost:'🚀 每多一個人加入，配對就更準。你的 Twin 可能正在找你！',
+    sub:'**不是像你的人，是真正的那一位。**\n🎯 找到你的 Audio Twin，**雙向驗證**。\n〰️ 遇見你的**回聲 Echoes**：喜歡同樣藝人的人。', s4:'4. 你的 Top 藝人（用來找回聲 Echoes）', s4h:'從 Top Artists 和 Top Songs 卡片抄。用來找你的回聲。', waveT:'〰️ 回聲 Echoes', waveH:'不是 Wrapped 配給你的那位，但和你喜歡同樣的藝人。', waveLock:'回聲將在數據達到統計顯著性後解鎖。', waveNone:'目前還沒有回聲。補上你的 Top 藝人，會更容易找到。', waveHidden:'雙方都同意後才會顯示 IG。', waveOk:'讓我的回聲（喜歡同樣藝人的人）看到我的 IG',
     tabForm:'登記配對', tabLook:'查我的結果', tabBoard:'Top 排行',
-    s1:'1. 你自己', s1h:"這是對方在 Wrapped 裡看到的你。\n除了標「選填」的，**都要填**。打錯字沒關係。",
+    s1:'1. 你自己', s1h:'這是對方在 Wrapped 裡看到的你。只有**城市和國家**必填，打錯字沒關係。',
     myCity:'你的城市', myCountry:'你的國家', age:'年齡', sign:'星座', joined:'加入 Spotify（月／年）',
     req:'必填', opt:'選填', fixed:v=>`已自動修正為「${v}」`,
     helpT:'不知道自己的年齡或加入 Spotify 的時間？這樣查',
@@ -370,11 +371,11 @@ const T = {
     pv6:"IG 無法驗證是否本人，私訊前請自己判斷。本站與 Spotify 無關。",
     s2:'2. 你的 Twin（照 Spotify 畫面抄）', s2h:"Audio Twin 卡片：「Your audio twin is close to…」那頁。",
     twCity:'Twin 的城市', twCountry:'Twin 的國家',
-    s3:"3. 你們怎麼連在一起", s3h:"Audio Twin 的下一頁。雙方看到的一樣，是**最準的線索**。例：",
+    s3:"3. 你們怎麼連在一起", s3h:'Audio Twin 的下一頁。雙方看到的一樣，是**最準的線索**，照粗體字抄就好。',
     linkA:'hop from（藝人 1）', linkB:'to（藝人 2）', sharedN:'幾位 top artists 相同', plays:'都重播超過幾次',
     song:'你們都重播的歌', artist:'歌手',
     
-    wT:'先打開你的 Wrapped', wH:"App **首頁最上方的 Wrapped 橫幅**，或搜尋 **「2026 Wrapped」**。\n**Audio Twin 卡片**在後段，Top Artists 之後。\n小技巧：先截圖。這裡填的內容會自動保存。", wBtn:'打開我的 Wrapped ↗', top1:'Top 1 藝人', top2:'Top 2 藝人', topSong:'Top 1 歌曲',
+    wT:'先打開你的 Wrapped', wH:'首頁 → **Wrapped 橫幅**（或搜尋 **「2026 Wrapped」**）。**Audio Twin** 在 Top Artists 之後。截圖下來，再交給我們自動讀取。', wBtn:'打開我的 Wrapped ↗', top1:'Top 1 藝人', top2:'Top 2 藝人', topSong:'Top 1 歌曲',
     s5:'5. 聯絡方式', s5h:"只有**高分配對（75% 以上）**看得到你的 IG。\n**請記住 PIN**，之後查結果要用。",
     email:'Email（有新配對時通知你）', emailH:"有新的人和你配對到 90% 以上時，寄一封信通知你。不會公開。",
     ig:'你的 IG 帳號', igShort:'IG 帳號', pin:'自訂 PIN（4–8 位數字）',
@@ -399,12 +400,12 @@ const T = {
 };
 T.zh.shareTxt = T.en.shareTxt;   // 分享文案一律用英文，對方才看得懂
 T.es = Object.assign({}, T.en, {
-    twoWay:"✓ Verificado en ambos sentidos", farNote:"Lo más cercano por ahora, aún no es match", wBad:"No coincide", seekT:"¿Alguien ya te está buscando?", seekH:"Rellena la sección 1 (\"Tú\") y consulta. Sin registrarte.", seekBtn:"Ver si alguien me busca", seekNone:"Aún nadie busca a alguien como tú. Regístrate abajo para que tu twin te encuentre al llegar.", seekMore:"Regístrate abajo para confirmarlo y ver su Instagram.", seekNeed:"Primero pon tu ciudad y país.", ocrBtn:"📷 Rellenar con capturas", ocrH:"Elige tus capturas de Audio Twin (\"close to…\" y \"How you're connected\"). Se leen en tu móvil, nunca se suben.", ocrRun:"Leyendo capturas…", ocrFail:"No se pudo leer el texto. Escríbelo a mano.",
+    twoWay:"✓ Verificado en ambos sentidos", farNote:"Lo más cercano por ahora, aún no es match", wBad:"No coincide", seekT:"¿Alguien ya te está buscando?", seekH:"Rellena la sección 1 (\"Tú\") y consulta. Sin registrarte.", seekBtn:"Ver si alguien me busca", seekNone:"Aún nadie busca a alguien como tú. Regístrate abajo para que tu twin te encuentre al llegar.", seekMore:"Regístrate abajo para confirmarlo y ver su Instagram.", seekNeed:"Primero pon tu ciudad y país.", ocrBtn:"📷 Rellenar con capturas", ocrH:'Elige las 2 capturas ("close to…" y "How you\'re connected"). Se leen en tu móvil, nunca se suben.', ocrRun:"Leyendo capturas…", ocrFail:"No se pudo leer el texto. Escríbelo a mano.",
     seekSome:n=>`¡${n} persona${n===1?'':'s'} podría${n===1?'':'n'} estar buscándote!`, seekFrom:c=>`Alguien en ${c}`, ocrDone:n=>`Rellenadas ${n} casillas. Revísalas.`,
-    title:'Encuentra a tu verdadero Audio Twin', faqT:'Preguntas frecuentes sobre Audio Twin', q1:'¿Cómo encuentro a mi Audio Twin de Spotify?', a1:'Spotify Wrapped 2026 muestra la ciudad, país, edad y signo de tu Audio Twin, y una página "How you\'re connected", pero nunca su nombre. Escribe aquí lo que te mostró Wrapped (o rellénalo con tus capturas). Cuando tu twin haga lo mismo, Audio Twin Matcher os encuentra.', q2:'¿Quién es mi Audio Twin de Spotify?', a2:'Es un oyente real, normalmente en otro país, cuyo gusto Spotify consideró el más parecido al tuyo. Spotify no revela quién es; este sitio te ayuda a encontrar a la persona.', q3:'¿Cómo contacto a mi Audio Twin?', a3:'Regístrate con tu Instagram. Cuando un match verificado en ambos sentidos llega al 75% o más, ambos veis el Instagram del otro. También puedes dejar un email para recibir un aviso.', q4:'¿Qué significa "verificado en ambos sentidos"?', a4:'Comprobamos las dos direcciones: lo que mostró tu Wrapped debe coincidir con esa persona y lo que mostró el suyo debe coincidir contigo. Así encuentras a la persona real, no solo a alguien parecido.', q5:'¿Qué son los Ecos?', a5:'Los Ecos son personas que aman a tus mismos artistas, aunque Spotify no os haya emparejado. Puedes conocer gente con tu mismo gusto incluso antes de que llegue tu twin.', q6:'¿En qué se diferencia de otros buscadores de Audio Twin?', a6:'Si has probado otros como Find My Audio Twin o Meet My Audio Twin, aquí la diferencia es la verificación en ambos sentidos, nombres de artistas que coinciden entre idiomas, tolerancia a errores, los Ecos y 5 idiomas. Puedes usar más de uno: cuantos más sitios, más posibilidades.', q7:'¿Es gratis y seguro?', a7:'Gratis, sin login y nunca pedimos tu contraseña de Spotify. Tu Instagram solo lo ven los matches fuertes y puedes borrar tus datos cuando quieras. No afiliado a Spotify.', moreTip:'💡 Las casillas opcionales no son obligatorias, pero cuanto más completes, más preciso será el match.', inApp:'Para que todo funcione bien, abre esta página en tu navegador (Safari o Chrome).', inAppCopy:'Copiar enlace', inAppHow:'Toca ⋯ arriba a la derecha → "Abrir en el navegador"', boost:'🚀 Cada persona nueva hace el match más preciso. Compártelo: ¡tu Audio Twin podría estar buscándote ahora mismo!',
-    sub:'**No es solo un match. Es tu Audio Twin de verdad.**\nDos formas de conectar: encuentra a tu Audio Twin **verificado en ambos sentidos** y descubre tus **Ecos**, gente que ama a tus mismos artistas. Aunque tu twin aún no se haya unido, no te vas con las manos vacías.', s4:'4. Tus artistas top (para tus Ecos)', s4h:'De tus tarjetas Top Artists y Top Songs. Sirve para encontrar tus Ecos.', waveT:'〰️ Ecos', waveH:'No es tu twin de Wrapped, pero ama a los mismos artistas que tú.', waveLock:'Los Ecos se desbloquean cuando los datos alcanzan significancia estadística.', waveNone:'Aún no hay Ecos. Añade tus artistas top para mejorar.', waveHidden:'El Instagram aparece cuando ambos lo permiten.', waveOk:'Dejar que mis Ecos (gente que ama a los mismos artistas) vean mi Instagram',
+    title:'Encuentra a tu verdadero Audio Twin', eg:'ej. ', faqT:'Preguntas frecuentes sobre Audio Twin', q1:'¿Cómo encuentro a mi Audio Twin de Spotify?', a1:'Spotify Wrapped 2026 muestra la ciudad, país, edad y signo de tu Audio Twin, y una página "How you\'re connected", pero nunca su nombre. Escribe aquí lo que te mostró Wrapped (o rellénalo con tus capturas). Cuando tu twin haga lo mismo, Audio Twin Matcher os encuentra.', q2:'¿Quién es mi Audio Twin de Spotify?', a2:'Es un oyente real, normalmente en otro país, cuyo gusto Spotify consideró el más parecido al tuyo. Spotify no revela quién es; este sitio te ayuda a encontrar a la persona.', q3:'¿Cómo contacto a mi Audio Twin?', a3:'Regístrate con tu Instagram. Cuando un match verificado en ambos sentidos llega al 75% o más, ambos veis el Instagram del otro. También puedes dejar un email para recibir un aviso.', q4:'¿Qué significa "verificado en ambos sentidos"?', a4:'Comprobamos las dos direcciones: lo que mostró tu Wrapped debe coincidir con esa persona y lo que mostró el suyo debe coincidir contigo. Así encuentras a la persona real, no solo a alguien parecido.', q5:'¿Qué son los Ecos?', a5:'Los Ecos son personas que aman a tus mismos artistas, aunque Spotify no os haya emparejado. Puedes conocer gente con tu mismo gusto incluso antes de que llegue tu twin.', q6:'¿En qué se diferencia de otros buscadores de Audio Twin?', a6:'Si has probado otros como Find My Audio Twin o Meet My Audio Twin, aquí la diferencia es la verificación en ambos sentidos, nombres de artistas que coinciden entre idiomas, tolerancia a errores, los Ecos y 5 idiomas. Puedes usar más de uno: cuantos más sitios, más posibilidades.', q7:'¿Es gratis y seguro?', a7:'Gratis, sin login y nunca pedimos tu contraseña de Spotify. Tu Instagram solo lo ven los matches fuertes y puedes borrar tus datos cuando quieras. No afiliado a Spotify.', moreTip:'💡 Las casillas opcionales no son obligatorias, pero cuanto más completes, más preciso será el match.', inApp:'Para que todo funcione bien, abre esta página en tu navegador (Safari o Chrome).', inAppCopy:'Copiar enlace', inAppHow:'Toca ⋯ arriba a la derecha → "Abrir en el navegador"', boost:'🚀 Cada persona nueva afina el match. ¡Tu twin podría estar buscándote ahora!',
+    sub:'**No es solo un match. Es tu Audio Twin de verdad.**\n🎯 Encuentra a tu Audio Twin, **verificado en ambos sentidos**.\n〰️ Conoce tus **Ecos**: gente que ama a tus mismos artistas.', s4:'4. Tus artistas top (para tus Ecos)', s4h:'De tus tarjetas Top Artists y Top Songs. Sirve para encontrar tus Ecos.', waveT:'〰️ Ecos', waveH:'No es tu twin de Wrapped, pero ama a los mismos artistas que tú.', waveLock:'Los Ecos se desbloquean cuando los datos alcanzan significancia estadística.', waveNone:'Aún no hay Ecos. Añade tus artistas top para mejorar.', waveHidden:'El Instagram aparece cuando ambos lo permiten.', waveOk:'Dejar que mis Ecos (gente que ama a los mismos artistas) vean mi Instagram',
     tabForm:'Registrarme', tabLook:'Mis resultados', tabBoard:'Rankings',
-    s1:'1. Tú', s1h:"Así te ve tu twin en su Wrapped.\n**Rellena todo** salvo las casillas Opcional. Los errores de escritura no importan.",
+    s1:'1. Tú', s1h:'Así te ve tu twin en su Wrapped. Solo **ciudad y país** son obligatorios. Los errores no importan.',
     myCity:'Tu ciudad', myCountry:'Tu país', age:'Edad', sign:'Signo', joined:'Te uniste a Spotify (mes / año)',
     req:'Obligatorio', opt:'Opcional', fixed:v=>`Corregido a "${v}"`,
     helpT:'¿No sabes tu edad o fecha de registro? Cómo consultarlo',
@@ -423,11 +424,11 @@ T.es = Object.assign({}, T.en, {
     pv6:"No podemos verificar cuentas de Instagram: escribe solo a matches de confianza. No afiliado a Spotify.",
     s2:'2. Tu twin (cópialo de Spotify)', s2h:"La tarjeta de Audio Twin: \"Tu audio twin está cerca de…\"",
     twCity:'Ciudad de tu twin', twCountry:'País de tu twin',
-    s3:'3. Cómo están conectados', s3h:"La siguiente página de Audio Twin. Los dos ven la misma, así que es **la mejor pista**. Ejemplo:",
+    s3:'3. Cómo están conectados', s3h:'La siguiente página de Audio Twin. Ambos ven la misma, así que es **la mejor pista**. Copia las palabras en negrita.',
     linkA:'de (artista 1)', linkB:'a (artista 2)', sharedN:'Cuántos artistas top coinciden', plays:'Ambos la escucharon más de ... veces',
     song:'Canción que ambos repitieron', artist:'Artista',
     
-    wT:'Primero abre tu Wrapped', wH:"En la app: el **banner de Wrapped en Inicio**, o busca **\"2026 Wrapped\"**.\nLas **tarjetas de Audio Twin** están casi al final, después de Top Artists.\nConsejo: haz capturas. Lo que escribas aquí se guarda solo.", wBtn:'Abrir mi Wrapped ↗', top1:'Artista top #1', top2:'Artista top #2', topSong:'Canción top #1',
+    wT:'Primero abre tu Wrapped', wH:'Inicio → **banner de Wrapped** (o busca **"2026 Wrapped"**). Las páginas de **Audio Twin** van después de Top Artists. Haz capturas y déjanos leerlas.', wBtn:'Abrir mi Wrapped ↗', top1:'Artista top #1', top2:'Artista top #2', topSong:'Canción top #1',
     s5:'5. Contacto', s5h:"Solo los **matches fuertes (75%+)** ven tu Instagram.\n**Recuerda tu PIN**: lo necesitas para ver resultados.",
     email:'Email para avisos de nuevos matches', emailH:"Un email cuando alguien nuevo coincida contigo al 90%+. Nadie más lo ve.",
     ig:'Tu Instagram', igShort:'Instagram', pin:'Elige un PIN (4–8 dígitos)',
@@ -469,12 +470,12 @@ const ERR_EN = {
 const WHY_EN = {'歌手相同':'same artist','國家不同':'country','城市不同':'city','年齡不符':'age','星座不同':'star sign','加入年份不符':'join year','串連藝人不同':'linking artists','歌曲不同':'song','共同藝人數不符':'shared artist count','播放次數不符':'play count','國家':'country','城市':'city','年齡':'age','年齡差 1':'age ±1','星座':'star sign','聽歌時段':'listening time','年齡差 2':'age ±2','加入年月':'joined month','加入年份':'joined year','加入年份差 1':'joined year ±1','共同藝人數差 1':'shared artist count ±1','播放次數相近':'play count close','共同重播歌曲':'shared song','共同藝人數':'shared artist count','播放次數':'play count'};
 
 T.ja = Object.assign({}, T.en, {
-    twoWay:"✓ 双方向で確認済み", farNote:"今いちばん近い人。まだマッチではありません", wBad:"一致しない", seekT:"もう誰かがあなたを探している？", seekH:"セクション1「あなた」を入力すると調べられます。登録は不要です。", seekBtn:"私を探している人を調べる", seekNone:"まだあなたのような人を探している人はいません。下で登録しておけば、Twinが来たときに見つけてもらえます。", seekMore:"下で登録すると、本当にあなたか確認でき、相手のInstagramも見られます。", seekNeed:"先に都市と国を入力してください。", ocrBtn:"📷 スクショから自動入力", ocrH:"Audio Twinのスクショ（「close to…」と「How you're connected」）を選んでください。スマホの中だけで読み取り、アップロードしません。", ocrRun:"スクショを読み取り中…", ocrFail:"文字を読み取れませんでした。手入力してください。",
+    twoWay:"✓ 双方向で確認済み", farNote:"今いちばん近い人。まだマッチではありません", wBad:"一致しない", seekT:"もう誰かがあなたを探している？", seekH:"セクション1「あなた」を入力すると調べられます。登録は不要です。", seekBtn:"私を探している人を調べる", seekNone:"まだあなたのような人を探している人はいません。下で登録しておけば、Twinが来たときに見つけてもらえます。", seekMore:"下で登録すると、本当にあなたか確認でき、相手のInstagramも見られます。", seekNeed:"先に都市と国を入力してください。", ocrBtn:"📷 スクショから自動入力", ocrH:"2枚のスクショ（「close to…」と「How you're connected」）を選択。スマホ内だけで読み取り、アップロードしません。", ocrRun:"スクショを読み取り中…", ocrFail:"文字を読み取れませんでした。手入力してください。",
     seekSome:n=>`${n}人があなたのような人を探しているかも！`, seekFrom:c=>`${c}の人`, ocrDone:n=>`${n}項目を入力しました。確認してください。`,
-    title:'本当のAudio Twinを見つけよう', faqT:'Audio Twin よくある質問', q1:'SpotifyのAudio Twinを見つけるには？', a1:"Spotify Wrapped 2026はAudio Twinの都市・国・年齢・星座と「How you're connected」を見せてくれますが、名前は教えてくれません。Wrappedに出た情報をここに入力（スクショから自動入力も可）。相手も入力すれば、Audio Twin Matcherが2人を見つけます。", q2:'私のSpotify Audio Twinは誰？', a2:'Audio Twinは実在するリスナーで、多くは別の国にいて、Spotifyがあなたと最も好みが近いと判断した人です。Spotifyは誰かを公開しません。このサイトで本人を探せます。', q3:'Audio Twinに連絡するには？', a3:'Instagramで登録してください。双方向確認済みで75%以上のマッチになると、お互いのInstagramが表示されます。メールを登録すれば新しいマッチの通知も届きます。', q4:'「双方向確認」とは？', a4:'両方向をチェックします。あなたのWrappedの情報が相手と一致し、相手のWrappedの情報もあなたと一致したときだけAudio Twinとします。似ている人ではなく本人が見つかります。', q5:'エコーとは？', a5:'エコーは、Spotifyにペアにされていなくても同じアーティストが好きな人です。Twinが来る前でも、同じ好みの人に出会えます。', q6:'他のAudio Twin検索サイトとの違いは？', a6:'Find My Audio TwinやMeet My Audio Twinなど他のサイトを使ったことがあるなら、ここの違いは双方向確認、言語をまたいだアーティスト名の照合、打ち間違いへの対応、エコー、5言語対応です。複数のサイトに登録するほど見つかりやすくなります。', q7:'無料？安全？', a7:'無料・ログイン不要で、Spotifyのパスワードは聞きません。Instagramは強いマッチにだけ表示され、データはいつでも削除できます。Spotifyとは無関係です。', moreTip:'💡 任意の項目は空欄でもOK。でも入力が多いほどマッチの精度が上がります。', inApp:'ブラウザ（SafariやChrome）で開くと快適に使えます。', inAppCopy:'リンクをコピー', inAppHow:'右上の ⋯ →「ブラウザで開く」', boost:'🚀 参加者が増えるほどマッチングは正確に。シェアしよう、あなたのAudio Twinも今あなたを探しているかも！',
-    sub:'**似ている人じゃない。本当のあの人へ。**\nつながり方は2つ：**双方向確認**済みのAudio Twinを見つける。そして同じアーティストを愛する**エコー**に出会う。Twinがまだ来ていなくても、手ぶらでは帰りません。', s4:'4. あなたのトップアーティスト（エコー探し用）', s4h:'Top ArtistsとTop Songsのカードから。エコーを探すのに使います。', waveT:'〰️ エコー', waveH:'WrappedのTwinではないけれど、同じアーティストが好きな人。', waveLock:'データが統計的有意性に達すると公開されます。', waveNone:'まだエコーはいません。トップアーティストを入力すると見つかりやすくなります。', waveHidden:'お互いが許可するとInstagramが表示されます。', waveOk:'エコー（好きなアーティストが同じ人）に自分のInstagramを見せる',
+    title:'本当のAudio Twinを見つけよう', eg:'例：', faqT:'Audio Twin よくある質問', q1:'SpotifyのAudio Twinを見つけるには？', a1:"Spotify Wrapped 2026はAudio Twinの都市・国・年齢・星座と「How you're connected」を見せてくれますが、名前は教えてくれません。Wrappedに出た情報をここに入力（スクショから自動入力も可）。相手も入力すれば、Audio Twin Matcherが2人を見つけます。", q2:'私のSpotify Audio Twinは誰？', a2:'Audio Twinは実在するリスナーで、多くは別の国にいて、Spotifyがあなたと最も好みが近いと判断した人です。Spotifyは誰かを公開しません。このサイトで本人を探せます。', q3:'Audio Twinに連絡するには？', a3:'Instagramで登録してください。双方向確認済みで75%以上のマッチになると、お互いのInstagramが表示されます。メールを登録すれば新しいマッチの通知も届きます。', q4:'「双方向確認」とは？', a4:'両方向をチェックします。あなたのWrappedの情報が相手と一致し、相手のWrappedの情報もあなたと一致したときだけAudio Twinとします。似ている人ではなく本人が見つかります。', q5:'エコー（Echoes）とは？', a5:'エコーは、Spotifyにペアにされていなくても同じアーティストが好きな人です。Twinが来る前でも、同じ好みの人に出会えます。', q6:'他のAudio Twin検索サイトとの違いは？', a6:'Find My Audio TwinやMeet My Audio Twinなど他のサイトを使ったことがあるなら、ここの違いは双方向確認、言語をまたいだアーティスト名の照合、打ち間違いへの対応、エコー、5言語対応です。複数のサイトに登録するほど見つかりやすくなります。', q7:'無料？安全？', a7:'無料・ログイン不要で、Spotifyのパスワードは聞きません。Instagramは強いマッチにだけ表示され、データはいつでも削除できます。Spotifyとは無関係です。', moreTip:'💡 任意の項目は空欄でもOK。でも入力が多いほどマッチの精度が上がります。', inApp:'ブラウザ（SafariやChrome）で開くと快適に使えます。', inAppCopy:'リンクをコピー', inAppHow:'右上の ⋯ →「ブラウザで開く」', boost:'🚀 参加者が増えるほど精度アップ。あなたのTwinも今あなたを探しているかも！',
+    sub:'**似ている人じゃない。本当のあの人へ。**\n🎯 Audio Twinを**双方向確認**で見つける。\n〰️ 同じアーティストが好きな**エコー Echoes**に出会う。', s4:'4. あなたのトップアーティスト（エコー Echoes探し用）', s4h:'Top ArtistsとTop Songsのカードから。エコーを探すのに使います。', waveT:'〰️ エコー Echoes', waveH:'WrappedのTwinではないけれど、同じアーティストが好きな人。', waveLock:'データが統計的有意性に達すると公開されます。', waveNone:'まだエコーはいません。トップアーティストを入力すると見つかりやすくなります。', waveHidden:'お互いが許可するとInstagramが表示されます。', waveOk:'エコー（好きなアーティストが同じ人）に自分のInstagramを見せる',
     tabForm:'登録してマッチ', tabLook:'結果を見る', tabBoard:'ランキング',
-    s1:'1. あなた', s1h:"Twinのwrappedにはあなたがこう表示されています。\n「任意」以外は**すべて入力**してください。多少の打ち間違いは大丈夫です。",
+    s1:'1. あなた', s1h:'Twinのwrappedに表示されるあなたの情報。必須は**都市と国**だけ。打ち間違いも大丈夫。',
     myCity:'あなたの都市', myCountry:'あなたの国', age:'年齢', sign:'星座', joined:'Spotifyに登録した月／年',
     req:'必須', opt:'任意', fixed:v=>`「${v}」に自動修正しました`,
     helpT:'自分の年齢や登録日がわからない？確認方法',
@@ -492,11 +493,11 @@ T.ja = Object.assign({}, T.en, {
     pv6:"Instagramアカウントの本人確認はできないので、信頼できる相手にだけ連絡してください。Spotifyとは無関係です。",
     s2:'2. あなたのTwin（Spotifyからコピー）', s2h:"Audio Twinのカード：「Your audio twin is close to…」",
     twCity:'Twinの都市', twCountry:'Twinの国',
-    s3:'3. How you\'re connected', s3h:"Audio Twinの次のページ。2人とも同じページを見ているので、**いちばんの手がかり**です。例：",
+    s3:'3. How you\'re connected', s3h:'Audio Twinの次のページ。2人とも同じ内容なので**いちばんの手がかり**。太字の部分を写すだけ。',
     linkA:'hop from（アーティスト1）', linkB:'to（アーティスト2）', sharedN:'トップアーティストが何組同じか', plays:'2人とも◯回以上再生',
     song:'2人がリピートした曲', artist:'アーティスト',
     
-    wT:'先にWrappedを開こう', wH:"アプリの**ホームのWrappedバナー**、または**「2026 Wrapped」**で検索。\n**Audio Twinのカード**はTop Artistsのあと、終盤にあります。\nヒント：スクショしておくと便利。ここでの入力は自動保存されます。", wBtn:'Wrappedを開く ↗', top1:'トップアーティスト1位', top2:'トップアーティスト2位', topSong:'トップソング1位',
+    wT:'先にWrappedを開こう', wH:'ホーム →**Wrappedバナー**（または**「2026 Wrapped」**で検索）。**Audio Twin**はTop Artistsのあと。スクショすれば自動で読み取れます。', wBtn:'Wrappedを開く ↗', top1:'トップアーティスト1位', top2:'トップアーティスト2位', topSong:'トップソング1位',
     s5:'5. 連絡先', s5h:"Instagramは**強いマッチ（75%以上）**にだけ表示されます。\n**PINを覚えておいてください**：結果を見るときに必要です。",
     email:'新しいマッチの通知メール', emailH:"90%以上の新しいマッチが現れたら1通だけ送ります。誰にも表示されません。",
     ig:'あなたのInstagram', igShort:'Instagram', pin:'PINを決める（4〜8桁の数字）',
@@ -517,12 +518,12 @@ T.ja = Object.assign({}, T.en, {
     month:'月'
 });
 T.ko = Object.assign({}, T.en, {
-    twoWay:"✓ 양방향 확인", farNote:"지금까지 가장 가까운 사람, 아직 매치는 아니에요", wBad:"불일치", seekT:"벌써 누군가 나를 찾고 있을까?", seekH:"1번 '나' 항목만 채우면 확인할 수 있어요. 가입 필요 없어요.", seekBtn:"나를 찾는 사람 확인하기", seekNone:"아직 나 같은 사람을 찾는 사람이 없어요. 아래에서 등록해 두면 트윈이 왔을 때 나를 찾을 수 있어요.", seekMore:"아래에서 등록하면 정말 나인지 확인하고 상대의 인스타그램도 볼 수 있어요.", seekNeed:"먼저 도시와 나라를 입력해 주세요.", ocrBtn:"📷 스크린샷으로 자동 입력", ocrH:"Audio Twin 스크린샷(“close to…”와 “How you're connected”)을 고르세요. 휴대폰 안에서만 읽고 업로드하지 않아요.", ocrRun:"스크린샷 읽는 중…", ocrFail:"글자를 읽지 못했어요. 직접 입력해 주세요.",
+    twoWay:"✓ 양방향 확인", farNote:"지금까지 가장 가까운 사람, 아직 매치는 아니에요", wBad:"불일치", seekT:"벌써 누군가 나를 찾고 있을까?", seekH:"1번 '나' 항목만 채우면 확인할 수 있어요. 가입 필요 없어요.", seekBtn:"나를 찾는 사람 확인하기", seekNone:"아직 나 같은 사람을 찾는 사람이 없어요. 아래에서 등록해 두면 트윈이 왔을 때 나를 찾을 수 있어요.", seekMore:"아래에서 등록하면 정말 나인지 확인하고 상대의 인스타그램도 볼 수 있어요.", seekNeed:"먼저 도시와 나라를 입력해 주세요.", ocrBtn:"📷 스크린샷으로 자동 입력", ocrH:"스크린샷 2장(“close to…”, “How you're connected”)을 고르세요. 휴대폰에서만 읽고 업로드하지 않아요.", ocrRun:"스크린샷 읽는 중…", ocrFail:"글자를 읽지 못했어요. 직접 입력해 주세요.",
     seekSome:n=>`${n}명이 나 같은 사람을 찾고 있을지도 몰라요!`, seekFrom:c=>`${c}의 누군가`, ocrDone:n=>`${n}칸을 채웠어요. 확인해 주세요.`,
-    title:'진짜 Audio Twin 찾기', faqT:'Audio Twin 자주 묻는 질문', q1:'Spotify Audio Twin은 어떻게 찾나요?', a1:"Spotify Wrapped 2026은 Audio Twin의 도시, 나라, 나이, 별자리와 “How you're connected” 페이지를 보여 주지만 이름은 알려 주지 않아요. Wrapped에 나온 정보를 여기에 입력하세요(스크린샷 자동 입력 가능). 상대도 입력하면 Audio Twin Matcher가 두 사람을 찾아 줘요.", q2:'내 Spotify Audio Twin은 누구인가요?', a2:'Audio Twin은 실제 리스너로, 보통 다른 나라에 있고 Spotify가 나와 취향이 가장 비슷하다고 본 사람이에요. Spotify는 누군지 공개하지 않아요. 이 사이트에서 그 사람을 찾을 수 있어요.', q3:'Audio Twin에게 어떻게 연락하나요?', a3:'인스타그램으로 등록하세요. 양방향 확인된 75% 이상 매치가 되면 서로의 인스타그램이 보여요. 이메일을 남기면 새 매치 알림도 받을 수 있어요.', q4:'‘양방향 확인’이 무슨 뜻인가요?', a4:'두 방향을 모두 확인해요. 내 Wrapped 정보가 상대와 맞고, 상대 Wrapped 정보도 나와 맞을 때만 Audio Twin으로 봐요. 비슷한 사람이 아니라 진짜 그 사람을 찾아요.', q5:'에코가 뭔가요?', a5:'에코는 Spotify가 짝지어 주지 않았어도 나와 같은 아티스트를 좋아하는 사람이에요. 트윈이 오기 전에도 취향이 같은 사람을 만날 수 있어요.', q6:'다른 Audio Twin 찾기 사이트와 뭐가 다른가요?', a6:'Find My Audio Twin, Meet My Audio Twin 같은 다른 사이트를 써 봤다면, 여기의 차이는 양방향 확인, 언어가 달라도 맞는 아티스트 이름, 오타 허용, 에코, 5개 언어 지원이에요. 여러 곳에 등록할수록 찾을 확률이 올라가요.', q7:'무료이고 안전한가요?', a7:'무료, 로그인 없음, Spotify 비밀번호는 절대 묻지 않아요. 인스타그램은 강한 매치에게만 보이고 데이터는 언제든 삭제할 수 있어요. Spotify와 관련 없어요.', moreTip:'💡 선택 칸은 비워도 되지만, 많이 채울수록 매칭 정확도가 올라가요.', inApp:'브라우저(Safari나 Chrome)에서 열면 더 잘 작동해요.', inAppCopy:'링크 복사', inAppHow:"오른쪽 위 ⋯ → '브라우저에서 열기'", boost:'🚀 한 명이 늘 때마다 매칭이 더 정확해져요. 공유해 주세요, 지금 당신의 Audio Twin도 당신을 찾고 있을지 몰라요!',
-    sub:'**비슷한 사람이 아니라, 진짜 그 사람.**\n두 가지 연결: **양방향 확인**된 Audio Twin을 찾고, 같은 아티스트를 좋아하는 **에코**도 만나요. 트윈이 아직 없어도 빈손으로 돌아가지 않아요.', s4:'4. 나의 톱 아티스트 (에코 찾기용)', s4h:'Top Artists와 Top Songs 카드에서. 에코를 찾는 데 써요.', waveT:'〰️ 에코', waveH:'Wrapped 트윈은 아니지만, 나와 같은 아티스트를 좋아하는 사람.', waveLock:'데이터가 통계적 유의성에 도달하면 공개돼요.', waveNone:'아직 에코가 없어요. 톱 아티스트를 채우면 더 잘 찾을 수 있어요.', waveHidden:'서로 허락하면 인스타그램이 보여요.', waveOk:'에코(좋아하는 아티스트가 같은 사람)에게 내 인스타그램 보여 주기',
+    title:'진짜 Audio Twin 찾기', eg:'예: ', faqT:'Audio Twin 자주 묻는 질문', q1:'Spotify Audio Twin은 어떻게 찾나요?', a1:"Spotify Wrapped 2026은 Audio Twin의 도시, 나라, 나이, 별자리와 “How you're connected” 페이지를 보여 주지만 이름은 알려 주지 않아요. Wrapped에 나온 정보를 여기에 입력하세요(스크린샷 자동 입력 가능). 상대도 입력하면 Audio Twin Matcher가 두 사람을 찾아 줘요.", q2:'내 Spotify Audio Twin은 누구인가요?', a2:'Audio Twin은 실제 리스너로, 보통 다른 나라에 있고 Spotify가 나와 취향이 가장 비슷하다고 본 사람이에요. Spotify는 누군지 공개하지 않아요. 이 사이트에서 그 사람을 찾을 수 있어요.', q3:'Audio Twin에게 어떻게 연락하나요?', a3:'인스타그램으로 등록하세요. 양방향 확인된 75% 이상 매치가 되면 서로의 인스타그램이 보여요. 이메일을 남기면 새 매치 알림도 받을 수 있어요.', q4:'‘양방향 확인’이 무슨 뜻인가요?', a4:'두 방향을 모두 확인해요. 내 Wrapped 정보가 상대와 맞고, 상대 Wrapped 정보도 나와 맞을 때만 Audio Twin으로 봐요. 비슷한 사람이 아니라 진짜 그 사람을 찾아요.', q5:'에코(Echoes)가 뭔가요?', a5:'에코는 Spotify가 짝지어 주지 않았어도 나와 같은 아티스트를 좋아하는 사람이에요. 트윈이 오기 전에도 취향이 같은 사람을 만날 수 있어요.', q6:'다른 Audio Twin 찾기 사이트와 뭐가 다른가요?', a6:'Find My Audio Twin, Meet My Audio Twin 같은 다른 사이트를 써 봤다면, 여기의 차이는 양방향 확인, 언어가 달라도 맞는 아티스트 이름, 오타 허용, 에코, 5개 언어 지원이에요. 여러 곳에 등록할수록 찾을 확률이 올라가요.', q7:'무료이고 안전한가요?', a7:'무료, 로그인 없음, Spotify 비밀번호는 절대 묻지 않아요. 인스타그램은 강한 매치에게만 보이고 데이터는 언제든 삭제할 수 있어요. Spotify와 관련 없어요.', moreTip:'💡 선택 칸은 비워도 되지만, 많이 채울수록 매칭 정확도가 올라가요.', inApp:'브라우저(Safari나 Chrome)에서 열면 더 잘 작동해요.', inAppCopy:'링크 복사', inAppHow:"오른쪽 위 ⋯ → '브라우저에서 열기'", boost:'🚀 한 명 늘 때마다 매칭이 더 정확해져요. 트윈이 지금 당신을 찾고 있을지도!',
+    sub:'**비슷한 사람이 아니라, 진짜 그 사람.**\n🎯 **양방향 확인**으로 Audio Twin 찾기.\n〰️ 같은 아티스트를 좋아하는 **에코 Echoes** 만나기.', s4:'4. 나의 톱 아티스트 (에코 Echoes 찾기용)', s4h:'Top Artists와 Top Songs 카드에서. 에코를 찾는 데 써요.', waveT:'〰️ 에코 Echoes', waveH:'Wrapped 트윈은 아니지만, 나와 같은 아티스트를 좋아하는 사람.', waveLock:'데이터가 통계적 유의성에 도달하면 공개돼요.', waveNone:'아직 에코가 없어요. 톱 아티스트를 채우면 더 잘 찾을 수 있어요.', waveHidden:'서로 허락하면 인스타그램이 보여요.', waveOk:'에코(좋아하는 아티스트가 같은 사람)에게 내 인스타그램 보여 주기',
     tabForm:'등록하고 매칭', tabLook:'내 결과', tabBoard:'차트',
-    s1:'1. 나', s1h:"트윈의 Wrapped에는 내가 이렇게 보여요.\n'선택' 칸 말고는 **모두 입력**해 주세요. 오타는 괜찮아요.",
+    s1:'1. 나', s1h:'트윈의 Wrapped에 보이는 나의 정보예요. **도시와 나라**만 필수, 오타는 괜찮아요.',
     myCity:'내 도시', myCountry:'내 나라', age:'나이', sign:'별자리', joined:'Spotify 가입 (월 / 연도)',
     req:'필수', opt:'선택', fixed:v=>`"${v}"(으)로 자동 수정했어요`,
     helpT:'내 나이나 가입일이 헷갈린다면? 확인 방법',
@@ -540,11 +541,11 @@ T.ko = Object.assign({}, T.en, {
     pv6:"인스타그램 계정은 인증할 수 없으니 믿을 수 있는 매치에게만 연락하세요. Spotify와 관련 없어요.",
     s2:'2. 나의 트윈 (Spotify에서 옮겨 적기)', s2h:"Audio Twin 카드: “Your audio twin is close to…”",
     twCity:'트윈의 도시', twCountry:'트윈의 나라',
-    s3:'3. How you\'re connected', s3h:"Audio Twin 다음 페이지. 두 사람 모두 같은 페이지를 보니까 **가장 좋은 단서**예요. 예:",
+    s3:'3. How you\'re connected', s3h:'Audio Twin 다음 페이지. 두 사람이 같은 걸 보니까 **가장 좋은 단서**예요. 굵은 글씨만 옮겨 적으세요.',
     linkA:'hop from (아티스트 1)', linkB:'to (아티스트 2)', sharedN:'겹치는 톱 아티스트 수', plays:'둘 다 ...번 넘게 재생',
     song:'둘 다 반복해서 들은 곡', artist:'아티스트',
     
-    wT:'먼저 Wrapped를 열어 주세요', wH:"앱 **홈의 Wrapped 배너**를 누르거나 **“2026 Wrapped”**를 검색하세요.\n**Audio Twin 카드**는 Top Artists 다음, 끝부분에 있어요.\n팁: 스크린샷해 두세요. 여기 입력한 내용은 자동 저장돼요.", wBtn:'내 Wrapped 열기 ↗', top1:'톱 아티스트 1위', top2:'톱 아티스트 2위', topSong:'톱 곡 1위',
+    wT:'먼저 Wrapped를 열어 주세요', wH:'홈 → **Wrapped 배너**(또는 **“2026 Wrapped”** 검색). **Audio Twin**은 Top Artists 다음에 있어요. 스크린샷하면 자동으로 읽어 드려요.', wBtn:'내 Wrapped 열기 ↗', top1:'톱 아티스트 1위', top2:'톱 아티스트 2위', topSong:'톱 곡 1위',
     s5:'5. 연락처', s5h:"**강한 매치(75% 이상)**에게만 인스타그램이 보여요.\n**PIN을 기억하세요**: 결과를 볼 때 필요해요.",
     email:'새 매치 알림 이메일', emailH:"90% 이상 새 매치가 생기면 한 번만 보내요. 누구에게도 보이지 않아요.",
     ig:'내 인스타그램', igShort:'Instagram', pin:'PIN 정하기 (숫자 4–8자리)',
@@ -610,16 +611,17 @@ function applyLang(){
   document.documentElement.lang = lang==='zh' ? 'zh-Hant' : lang;
   document.querySelectorAll('[data-i]').forEach(n => { const v = t(n.dataset.i); if (typeof v !== 'string') return; if (v.includes('**')) n.innerHTML = v.replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); else n.textContent = v; });
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang===lang));
-  document.querySelectorAll('label.req,label.opt').forEach(l => { const sp=l.querySelector('span[data-i]'); if(!sp) return; let g=l.querySelector('.tag'); if(!g){ g=el('span'); sp.after(g); } const r=l.classList.contains('req'); g.className='tag o'; g.style.display=r?'none':''; g.textContent=t('opt'); });
+  document.querySelectorAll('label.req,label.opt').forEach(l => { const sp=l.querySelector('span[data-i]'); if(!sp) return; let g=l.querySelector('.tag'); if(!g){ g=el('span'); sp.after(g); } const r=l.classList.contains('req'); g.className='tag r'; g.style.display=r?'':'none'; g.textContent=t('req'); });
   document.querySelectorAll('.signs').forEach(s => { const v=s.value; s.innerHTML = '<option value="">—</option>' + SIGNS.map((x,i)=>`<option value="${x}">${signLabel(i)}</option>`).join(''); s.value=v; });
   document.querySelectorAll('.months').forEach(s => { const v=s.value; s.innerHTML = `<option value="">${t('month')}</option>` + MONTHS.map((x,i)=>`<option value="${x}">${monthLabel(i)}</option>`).join(''); s.value=v; });
+  document.querySelectorAll('#f input[placeholder]:not(#ig):not(#pin):not(#email)').forEach(i=>{ if(!i.dataset.ph) i.dataset.ph=i.placeholder; i.placeholder = t('eg') + i.dataset.ph; });
   paintCoffee();
   if (lastRes) renderResult(lastRes, lastPin, true);
   if (!$('#tab-board').hidden) loadBoard();
 }
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { lang = b.dataset.lang; try{ localStorage.setItem('at_lang2', lang); }catch(e){} applyLang(); });
 $('#countries').innerHTML = COUNTRIES.map(c=>`<option value="${c}">`).join('');
-$('#cities').innerHTML = 'Taipei,New Taipei,Taichung,Kaohsiung,Tainan,Taoyuan,Hsinchu,Hong Kong,Macau,Tokyo,Osaka,Kyoto,Yokohama,Nagoya,Fukuoka,Sapporo,Seoul,Busan,Incheon,Shanghai,Beijing,Shenzhen,Guangzhou,Singapore,Kuala Lumpur,Bangkok,Manila,Quezon City,Jakarta,Surabaya,Ho Chi Minh City,Hanoi,Mumbai,Delhi,Bangalore,Sydney,Melbourne,Brisbane,Perth,Auckland,London,Manchester,Birmingham,Glasgow,Dublin,Paris,Lyon,Berlin,Hamburg,Munich,Amsterdam,Rotterdam,Brussels,Madrid,Barcelona,Valencia,Seville,Lisbon,Porto,Rome,Milan,Naples,Vienna,Zurich,Stockholm,Oslo,Copenhagen,Helsinki,Warsaw,Prague,Budapest,Athens,Istanbul,Dubai,Cairo,Lagos,Johannesburg,Cape Town,New York,Los Angeles,Chicago,Houston,San Francisco,Seattle,Boston,Miami,Atlanta,Dallas,Toronto,Vancouver,Montreal,Mexico City,Guadalajara,Monterrey,Bogotá,Medellín,Lima,Santiago,Buenos Aires,Córdoba,São Paulo,Rio de Janeiro,Caracas,Quito,Montevideo'.split(',').map(c=>`<option value="${c}">`).join('');
+$('#cities').innerHTML = 'Taipei,New Taipei,Taichung,Kaohsiung,Tainan,Taoyuan,Hsinchu,Hong Kong,Macau,Tokyo,Osaka,Kyoto,Yokohama,Nagoya,Fukuoka,Sapporo,Seoul,Busan,Incheon,Shanghai,Beijing,Shenzhen,Guangzhou,Singapore,Kuala Lumpur,Bangkok,Manila,Quezon City,Jakarta,Surabaya,Ho Chi Minh City,Hanoi,Mumbai,Delhi,Bangalore,Sydney,Melbourne,Brisbane,Perth,Auckland,London,Manchester,Birmingham,Glasgow,Dublin,Paris,Lyon,Berlin,Hamburg,Munich,Amsterdam,Rotterdam,Brussels,Madrid,Barcelona,Valencia,Seville,Lisbon,Porto,Rome,Milan,Naples,Vienna,Zurich,Stockholm,Oslo,Copenhagen,Helsinki,Warsaw,Prague,Budapest,Athens,Istanbul,Dubai,Cairo,Lagos,Johannesburg,Cape Town,New York,Los Angeles,Chicago,Houston,San Francisco,Seattle,Boston,Miami,Atlanta,Dallas,Toronto,Vancouver,Montreal,Mexico City,Guadalajara,Monterrey,Bogotá,Medellín,Lima,Santiago,Buenos Aires,Córdoba,São Paulo,Rio de Janeiro,Caracas,Quito,Montevideo,Lucerne,Geneva,Basel,Bern,Lausanne,Frankfurt,Cologne,Stuttgart,Düsseldorf,Antwerp,Ghent,Gothenburg,Malmö,Bergen,Aarhus,Kraków,Wrocław,Bucharest,Sofia,Belgrade,Zagreb,Ljubljana,Bratislava,Vilnius,Riga,Tallinn,Reykjavik,Edinburgh,Leeds,Liverpool,Bristol,Marseille,Toulouse,Nice,Bordeaux,Turin,Florence,Bologna,Bilbao,Málaga,Zaragoza,Philadelphia,Phoenix,San Diego,Austin,Denver,Washington,Portland,Las Vegas,Calgary,Ottawa,Puebla,Tijuana,Cali,Barranquilla,Guayaquil,Brasília,Belo Horizonte,Porto Alegre,Curitiba,Salvador,Recife,Fortaleza,Rosario,Mendoza,Valparaíso,Asunción,La Paz,Santo Domingo,San Juan,Panama City,San José,Guatemala City,Kobe,Sendai,Hiroshima,Daegu,Daejeon,Gwangju,Chengdu,Hangzhou,Wuhan,Nanjing,Chongqing,Chiang Mai,Phuket,Cebu,Davao,Bandung,Denpasar,Da Nang,Penang,Johor Bahru,Chennai,Hyderabad,Kolkata,Pune,Karachi,Lahore,Dhaka,Colombo,Kathmandu,Riyadh,Jeddah,Doha,Abu Dhabi,Tel Aviv,Amman,Beirut,Casablanca,Tunis,Accra,Nairobi,Addis Ababa,Durban,Adelaide,Gold Coast,Canberra,Wellington,Christchurch'.split(',').map(c=>`<option value="${c}">`).join('');
 
 // 贊助連結（PayPal.me、Ko-fi 等都可以）：有了之後貼在這裡，按鈕就會出現
 const COFFEE_URL = 'https://ko-fi.com/pkdonatemeplease';
@@ -654,6 +656,13 @@ function lev(a,b){ const d=[]; for(let i=0;i<=a.length;i++){ d[i]=[i]; for(let j
 const CIDX = {};
 COUNTRIES.forEach(c => CIDX[nk(c)] = c);
 Object.entries(CTRY_ALIAS).forEach(([c,al]) => al.split(',').forEach(a => CIDX[nk(a)] = c));
+// 截圖讀到的城市：和常見城市清單比對，差 1～2 個字母就修正
+function snapCity(v){
+  const n = nk(v); if(n.length < 4 || /[^a-z]/.test(n)) return v;
+  let best=null, bd=99;
+  [...document.querySelectorAll('#cities option')].forEach(o=>{ const k=nk(o.value); if(!k || /[^a-z]/.test(k)) return; const d=lev(n,k); if(d<bd){ bd=d; best=o.value; } });
+  return bd <= (n.length<=6?1:2) ? best : v;
+}
 function fixCountry(v){
   const n = nk(v); if(!n) return v;
   if (CIDX[n]) return CIDX[n];
@@ -881,7 +890,7 @@ function parseWrapped(raw){
   if(m){ const loc = m[1].replace(/\s+/g,' ').trim().replace(/[.]$/,''); const k = loc.lastIndexOf(','); if(k>0){ out.tw_city = loc.slice(0,k).trim(); out.tw_country = loc.slice(k+1).trim(); } else out.tw_city = loc; }
   m = /Age[\s\S]{0,40}?\n\s*(\d{1,2})\b/i.exec(txt); if(m) out.tw_age = m[1];
   const sg = SIGNS.find(x => new RegExp('\\b'+x+'\\b','i').test(flat)); if(sg) out.tw_sign = sg;
-  m = new RegExp('\\b('+MONTHS.join('|')+')\\s+(\\d{4})\\b','i').exec(flat);
+  m = new RegExp('\\b('+MONTHS.join('|')+')\\b[^\\d]{0,30}?\\b((?:19|20)\\d{2})\\b','i').exec(flat);
   if(m){ out.tw_joined_m = MONTHS.find(x=>x.toLowerCase()===m[1].toLowerCase()); out.tw_joined_y = m[2]; }
   m = /hop from\s+(.+?)\s+to\s+(.+?)\s+without/i.exec(flat); if(m){ out.link_a = m[1].trim(); out.link_b = m[2].trim(); }
   m = /(\d+)\s+of your top artists/i.exec(flat); if(m) out.shared_n = m[1];
@@ -897,9 +906,11 @@ $('#ocrFile').addEventListener('change', async ev=>{
   try{
     const T_ = await loadTess();
     let text = '';
-    for(const f of files){ const r = await T_.recognize(f, ocrLang()); text += '\n' + r.data.text; }
+    // Wrapped 卡片多半是英文：先用英文讀，讀不到再用介面語言（中日韓）重讀
+    for(const f of files){ const r = await T_.recognize(f, 'eng'); text += '\n' + r.data.text; }
     let got = parseWrapped(text);
-    if(Object.keys(got).length < 2 && ocrLang()==='eng'){ text=''; for(const f of files){ const r = await T_.recognize(f, 'chi_tra+eng'); text += '\n' + r.data.text; } got = parseWrapped(text); }
+    if(Object.keys(got).length < 2){ const L2 = ocrLang()==='eng' ? 'chi_tra+eng' : ocrLang(); text=''; for(const f of files){ const r = await T_.recognize(f, L2); text += '\n' + r.data.text; } const g2 = parseWrapped(text); if(Object.keys(g2).length > Object.keys(got).length) got = g2; }
+    if(got.tw_city) got.tw_city = snapCity(got.tw_city);
     let n = 0;
     Object.entries(got).forEach(([k,v])=>{ const i = document.getElementById(k); if(!i || !v) return; i.value = v; if(i.tagName==='INPUT') i.value = tidy(i); n++; });
     saveDraft();
