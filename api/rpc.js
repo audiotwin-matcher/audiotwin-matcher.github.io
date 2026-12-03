@@ -130,6 +130,8 @@ module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   if (req.method === 'OPTIONS') return res.status(204).end();
+  // 每 5 分鐘的排程用 GET 叫醒函式（不碰資料庫，Neon 免費額度不受影響）
+  if (req.method === 'GET') return res.status(200).json({ ok: true, warm: true });
   if (req.method !== 'POST') return res.status(405).json({ e: 'POST only' });
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
