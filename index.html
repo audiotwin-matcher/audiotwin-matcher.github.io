@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find your Audio Twin · Spotify Wrapped 2026</title>
+<meta name="description" content="Spotify Wrapped 2026 matched you with a stranger in another country. Enter what you saw and find your Audio Twin for real. 找到你的 Spotify Audio Twin。">
+<!-- 分享預覽：網址若不同，把下面兩個 https://audiotwin-matcher.github.io/ 換成實際網址 -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Find your Spotify Audio Twin">
+<meta property="og:description" content="Wrapped 2026 matched you with a stranger abroad. Find them for real.">
+<meta property="og:url" content="https://audiotwin-matcher.github.io/">
+<meta property="og:image" content="https://audiotwin-matcher.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Find your Spotify Audio Twin">
+<meta name="twitter:description" content="Wrapped 2026 matched you with a stranger abroad. Find them for real.">
+<meta name="twitter:image" content="https://audiotwin-matcher.github.io/og.png">
+<meta name="theme-color" content="#121212">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--panel:#1c1c1c;--line:#333;--ink:#f2f2f2;--mute:#a7a7a7;--lime:#c6f24e;--pink:#ff7a9c;--blue:#7ab8ff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:24px max(5vw,16px) 64px}
+header{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+header svg{flex:0 0 auto}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:900;color:var(--lime)}
+.sub{color:var(--mute);margin:6px 0 0;font-size:15px}
+nav{display:flex;gap:6px;margin:18px 0 20px;flex-wrap:wrap}
+nav button{flex:1 1 0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 12px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+nav button[aria-selected=true]{background:var(--lime);color:#111;border-color:var(--lime);font-weight:700}
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+h2{font-size:19px;margin:0 0 4px;font-weight:700}
+.hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid .full{grid-column:1/-1}
+label{display:block;font-size:14px;color:var(--mute)}
+input,select{display:block;width:100%;margin-top:4px;background:#0e0e0e;color:var(--ink);border:1px solid #444;border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;min-height:44px}
+input:focus,select:focus{outline:2px solid var(--lime);outline-offset:1px;border-color:transparent}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px}
+.go{width:100%;background:var(--lime);color:#111;border:0;border-radius:999px;padding:14px;font:inherit;font-weight:900;font-size:18px;cursor:pointer;min-height:52px}
+.go:disabled{opacity:.6;cursor:wait}
+.ghost{background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.msg{margin:10px 0 0;font-size:15px}
+.err{color:var(--pink)}
+.res-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.match{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.match:first-of-type{border-top:0}
+.ring{width:72px;height:72px}
+.ring text{font:700 18px "Noto Sans TC",sans-serif;fill:var(--ink)}
+.loc{font-weight:700;font-size:18px}
+.facts{color:var(--mute);font-size:14px}
+.why{margin-top:8px;font-size:14px;display:grid;gap:3px}
+.wl b{font-weight:500;color:var(--mute)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.dot.y{background:var(--lime)}.dot.t{background:var(--blue)}.dot.b{background:var(--pink)}
+.ig{display:inline-block;margin-top:10px;background:var(--lime);color:#111;font-weight:700;border-radius:999px;padding:6px 14px;text-decoration:none}
+.locked{display:inline-block;margin-top:10px;color:var(--mute);font-size:14px}
+.empty{color:var(--mute);text-align:center;padding:22px 8px}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.bar{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:15px;margin:7px 0}
+.bar .n{color:var(--mute);font-variant-numeric:tabular-nums}
+.bar .t{position:relative;padding:3px 8px;border-radius:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--lime) 22%,transparent);z-index:0}
+.bar .t span{position:relative}
+.legend{font-size:13px;color:var(--mute);margin-top:6px}
+footer{color:var(--mute);font-size:13px;margin-top:22px;line-height:1.6}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}header svg{width:64px;height:64px}}
+
+.top{display:flex;justify-content:flex-end;margin-bottom:6px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mute);font:inherit;font-size:14px;padding:6px 14px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--ink);color:#111;font-weight:700}
+label.req{color:var(--ink);font-weight:500}
+label.req>span[data-i]{color:var(--lime);font-weight:600}
+label.req input,label.req select{border:1px solid #555}
+label.opt input,label.opt select{border:1px dashed #4a4a4a;background:#161616}
+.tag{display:inline-block;font-size:11px;font-weight:700;line-height:1;padding:3px 7px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.tag.r{background:var(--lime);color:#111}
+.tag.o{border:1px solid #555;color:var(--mute);font-weight:500}
+.fixhint{display:block;font-size:12px;color:var(--mute);margin-top:3px}
+.fix{display:block;font-size:12px;color:var(--lime);min-height:0;margin-top:3px}
+a.wbtn{display:inline-flex;align-items:center;gap:8px;background:#1ed760;color:#111;font-weight:700;text-decoration:none;border-radius:999px;padding:10px 18px;margin-top:6px}
+.wcard{border-color:#1ed760}
+.hint,.help li,.empty,header p{white-space:pre-line}
+.hint b,.sub b,.help li b{color:var(--ink);font-weight:700}
+details.help{margin:0 0 12px;font-size:14px;color:var(--mute);background:#1d2410;border:1px solid var(--lime);border-radius:10px;padding:10px 12px}
+details.help summary{cursor:pointer;color:var(--lime);font-weight:700;font-size:15px}
+details.help ul{margin:8px 0 2px;padding-left:20px}
+details.help li{margin:4px 0}
+details.help a{color:var(--lime)}
+.pv{margin:6px 0 0;padding-left:20px;color:var(--mute);font-size:14px}.pv li{margin:6px 0}.pv b{color:var(--ink);font-weight:500}
+.remind{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#181818}
+.remind h2{font-size:17px}.remind p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.coffee-card{margin-top:14px;padding:14px;border-radius:14px;background:#2a2608;border:1px solid #ffdd00;text-align:center}
+.coffee-card p{margin:0 0 10px;font-size:14px;color:var(--ink)}
+.coffee{text-align:center;margin:18px 0 0}.coffee a{display:inline-flex;align-items:center;gap:8px;background:#ffdd00;color:#111;font-weight:700;border-radius:999px;padding:10px 20px;text-decoration:none;min-height:44px}
+.share{margin-top:14px;padding:14px;border:1px dashed var(--lime);border-radius:14px}
+.share p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.share textarea{width:100%;min-height:96px;background:#0e0e0e;color:var(--ink);border:1px solid #444;border-radius:10px;padding:10px;font:inherit;font-size:15px;resize:vertical}
+.sbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sbtns a,.sbtns button{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:#262626;color:var(--ink);font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
+.sbtns .main{background:var(--lime);color:#111;border-color:var(--lime);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="zh">中文</button></div></div>
+<header>
+  <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true">
+    <circle cx="31" cy="42" r="22" fill="none" stroke="#c6f24e" stroke-width="5"/>
+    <circle cx="53" cy="42" r="22" fill="none" stroke="#ff7a9c" stroke-width="5" style="mix-blend-mode:screen"/>
+    <circle cx="25" cy="38" r="2.6" fill="#f2f2f2"/><circle cx="34" cy="38" r="2.6" fill="#f2f2f2"/>
+    <circle cx="50" cy="38" r="2.6" fill="#f2f2f2"/><circle cx="59" cy="38" r="2.6" fill="#f2f2f2"/>
+    <path d="M24 47q5.5 5 11 0M49 47q5.5 5 11 0" stroke="#f2f2f2" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div>
+    <h1 data-i="title"></h1>
+    <p class="sub" data-i="sub"></p>
+  </div>
+</header>
+
+<nav role="tablist">
+  <button role="tab" data-tab="form" aria-selected="true" data-i="tabForm"></button>
+  <button role="tab" data-tab="look" aria-selected="false" data-i="tabLook"></button>
+  <button role="tab" data-tab="board" aria-selected="false" data-i="tabBoard"></button>
+</nav>
+
+<div id="tab-form">
+<form id="f" autocomplete="off">
+  <section class="card wcard">
+    <h2 data-i="wT"></h2>
+    <p class="hint" data-i="wH"></p>
+    <a class="wbtn" href="https://www.spotify.com/wrapped/" target="_blank" rel="noopener" data-i="wBtn"></a>
+  </section>
+  <section class="card">
+    <h2 data-i="s1"></h2>
+    <p class="hint" data-i="s1h"></p>
+    <details class="help"><summary data-i="helpT"></summary><ul>
+      <li><span data-i="helpAge"></span> <a href="https://www.spotify.com/account/profile/" target="_blank" rel="noopener">spotify.com/account/profile</a></li>
+      <li><span data-i="helpJoin1"></span> <a href="https://mail.google.com/mail/u/0/#search/from%3Aspotify.com+welcome" target="_blank" rel="noopener" data-i="helpGmail"></a></li>
+      <li><span data-i="helpJoin2"></span> <a href="https://www.spotify.com/account/privacy/" target="_blank" rel="noopener">spotify.com/account/privacy</a></li>
+      <li data-i="helpUnsure"></li>
+    </ul></details>
+    <div class="grid">
+      <label class="req"><span data-i="myCity"></span><input id="my_city" name="my_city" class="nm" list="cities" placeholder="London" required></label>
+      <label class="req"><span data-i="myCountry"></span><input id="my_country" name="my_country" class="ctry" list="countries" placeholder="United Kingdom" required></label>
+      <label class="req"><span data-i="age"></span><input id="my_age" name="my_age" class="dg" inputmode="numeric" placeholder="27" required></label>
+      <label class="req"><span data-i="sign"></span><select id="my_sign" name="my_sign" class="signs" required></select></label>
+      <label class="opt full"><span data-i="joined"></span><span class="row2"><select id="my_joined_m" name="my_joined_m" class="months"></select><input id="my_joined_y" name="my_joined_y" class="yr" inputmode="numeric" placeholder="2016"></span></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i="s2"></h2>
+    <p class="hint" data-i="s2h"></p>
+    <div class="grid">
+      <label class="req"><span data-i="twCity"></span><input id="tw_city" name="tw_city" class="nm" list="cities" placeholder="Seoul" required></label>
+      <label class="req"><span data-i="twCountry"></span><input id="tw_country" name="tw_country" class="ctry" list="countries" placeholder="South Korea" required></label>
+      <label class="req"><span data-i="age"></span><input id="tw_age" name="tw_age" class="dg" inputmode="numeric" placeholder="29" required></label>
+      <label class="req"><span data-i="sign"></span><select id="tw_sign" name="tw_sign" class="signs" required></select></label>
+      <label class="req full"><span data-i="joined"></span><span class="row2"><select id="tw_joined_m" name="tw_joined_m" class="months" required></select><input id="tw_joined_y" name="tw_joined_y" class="yr" inputmode="numeric" placeholder="2014" required></span></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i="s3"></h2>
+    <p class="hint"><span data-i="s3h"></span> “You two hop from <b>Taylor Swift</b> to <b>Billie Eilish</b>… <b>10</b> of your top artists… <b>Espresso</b> by <b>Sabrina Carpenter</b> more than <b>20</b> times”</p>
+    <div class="grid">
+      <label class="req"><span data-i="linkA"></span><input id="link_a" name="link_a" class="nm" placeholder="Taylor Swift" required></label>
+      <label class="req"><span data-i="linkB"></span><input id="link_b" name="link_b" class="nm" placeholder="Billie Eilish" required></label>
+      <label class="req"><span data-i="sharedN"></span><input id="shared_n" name="shared_n" class="dg" inputmode="numeric" placeholder="10" required></label>
+      <label class="req"><span data-i="plays"></span><input id="song_plays" name="song_plays" class="dg" inputmode="numeric" placeholder="20" required></label>
+      <label class="req"><span data-i="song"></span><input id="song" name="song" class="nm" placeholder="Espresso" required></label>
+      <label class="req"><span data-i="artist"></span><input id="song_artist" name="song_artist" class="nm" placeholder="Sabrina Carpenter" required></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i="s4"></h2>
+    <p class="hint" data-i="s4h"></p>
+    <div class="grid">
+      <label class="opt"><span data-i="top1"></span><input id="top1" name="top1" class="nm" placeholder="The Weeknd"></label>
+      <label class="opt"><span data-i="top2"></span><input id="top2" name="top2" class="nm" placeholder="SZA"></label>
+      <label class="opt full"><span data-i="topSong"></span><input id="top_song" name="top_song" class="nm" placeholder="Blinding Lights"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i="s5"></h2>
+    <p class="hint" data-i="s5h"></p>
+    <div class="grid">
+      <label class="req"><span data-i="ig"></span><input id="ig" name="ig" class="igf" placeholder="@yourname" required autocapitalize="off" spellcheck="false"></label>
+      <label class="req"><span data-i="pin"></span><input id="pin" name="pin" class="dg" inputmode="numeric" type="password" placeholder="••••" required></label>
+      <label class="opt full"><span data-i="email"></span><input id="email" name="email" class="emf" type="email" inputmode="email" placeholder="you@example.com" autocapitalize="off" spellcheck="false"><span class="fixhint" data-i="emailH"></span></label>
+    </div>
+  </section>
+
+  <button class="go" id="goBtn" type="submit" data-i="go"></button>
+  <p class="msg" id="fmsg" role="status"></p>
+</form>
+</div>
+
+<div id="tab-look" hidden>
+  <section class="card">
+    <h2 data-i="lookT"></h2>
+    <p class="hint" data-i="lookH"></p>
+    <form id="lf" class="grid">
+      <label><span data-i="igShort"></span><input id="l_ig" placeholder="@yourname" autocapitalize="off" spellcheck="false"></label>
+      <label>PIN<input id="l_pin" type="password" inputmode="numeric" placeholder="••••"></label>
+      <button class="go full" id="lookBtn" type="submit" data-i="lookBtn"></button>
+    </form>
+    <p class="msg" id="lmsg" role="status"></p>
+    <div class="coffeeSlot"></div>
+  </section>
+</div>
+
+<div id="tab-board" hidden>
+  <section class="card">
+    <div class="res-head"><h2 data-i="boardT"></h2><span class="hint" id="btotal"></span></div>
+    <div class="boards" id="boards"></div>
+  </section>
+</div>
+
+<div id="result" hidden></div>
+
+<section class="card">
+  <h2 data-i="pvT"></h2>
+  <ul class="pv"><li data-i="pv1"></li><li data-i="pv2"></li><li data-i="pv3"></li><li data-i="pv4"></li><li data-i="pv5"></li><li data-i="pv6"></li></ul>
+</section>
+<div id="coffeeFoot"></div>
+<footer data-i="foot"></footer>
+</div>
+
+<datalist id="countries"></datalist><datalist id="cities"></datalist>
+
+<script>
+{
+// 分享時用的網址：之後換成 GitHub Pages 的短網址就改這一行
+const SITE_URL = 'https://audiotwin-matcher.github.io/';
+
+const $ = s => document.querySelector(s);
+const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const SIGN_ZH = ['牡羊','金牛','雙子','巨蟹','獅子','處女','天秤','天蠍','射手','摩羯','水瓶','雙魚'];
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const COUNTRIES = ['Taiwan','Hong Kong','Macau','China','Japan','South Korea','Singapore','Malaysia','Thailand','Philippines','Indonesia','Vietnam','India','Australia','New Zealand','United States','Canada','Mexico','Brazil','Argentina','Chile','Colombia','Peru','United Kingdom','Ireland','France','Germany','Switzerland','Austria','Netherlands','Belgium','Spain','Portugal','Italy','Sweden','Norway','Denmark','Finland','Poland','Czechia','Hungary','Romania','Greece','Turkey','Ukraine','United Arab Emirates','Saudi Arabia','Israel','South Africa','Nigeria','Kenya','Egypt','Morocco'];
+
+const T = {
+  en: {
+    title:'Find your Audio Twin',
+    sub:"Spotify paired you with a stranger. **Find them for real.**\nEnter what your Audio Twin cards show. When your twin signs up too, you match.",
+    tabForm:'Sign up & match', tabLook:'My results', tabBoard:'Top charts',
+    s1:'1. You', s1h:"This is how your twin sees you in their Wrapped.\n**Fill in everything** except boxes marked Optional. Typos are OK.",
+    myCity:'Your city', myCountry:'Your country', age:'Age', sign:'Star sign', joined:'Joined Spotify (month / year)',
+    req:'Required', opt:'Optional', fixed:v=>`Auto-corrected to "${v}"`,
+    helpT:'Not sure of your own age or join date? How to check',
+    helpAge:"Age: your date of birth is on your Spotify profile:",
+    helpJoin1:"Join date (quick): your oldest \"Welcome to Spotify\" email.", helpGmail:'Search Gmail',
+    helpJoin2:"Join date (exact): Privacy settings → \"Download your data\". The account file shows the creation date (takes a few days).",
+    helpUnsure:"Not sure? Enter just the year, or leave it blank.",
+    pvT:'Privacy & safety', coffee:'Support me', coffeeH:"Free site, run by one person. A coffee keeps it going ☕",
+    remT:'Remind me to come back', remH:"Your twin may sign up later. Check again in 3 days (keep your PIN).", remBtn:'Add to Google Calendar',
+    remTitle:'Check my Spotify Audio Twin matches', remDesc:(ig,u)=>`Open ${u} → "My results" and log in as @${ig} with your PIN.`,
+    pv1:"**Your Instagram is never public.** Only people who match you at 75%+ see it. Scores are calculated on the server.",
+    pv2:"Lower matches (30%+) only see your city, country, age, star sign and join date. Spotify already shows these to your twin.",
+    pv3:"Data sits in a private Google Sheet only the owner can open. It is used only for matching and anonymous charts, never sold or shared. Your optional email is only for match alerts.",
+    pv4:"We never ask for your Spotify or Instagram password. Your PIN is stored hashed. Do not use a real password as your PIN.",
+    pv5:"**Delete anytime:** \"My results\" → Instagram + PIN → Delete. It is removed right away.",
+    pv6:"We can't verify Instagram accounts, so only message matches you trust. Not affiliated with Spotify.",
+    s2:'2. Your twin (copy from Spotify)', s2h:"The Audio Twin card: \"Your audio twin is close to…\"",
+    twCity:'Twin\'s city', twCountry:'Twin\'s country',
+    s3:'3. How you\'re connected', s3h:"The next Audio Twin page. You both see the same one, so it's **the best clue**. Example:",
+    linkA:'hop from (artist 1)', linkB:'to (artist 2)', sharedN:'How many top artists are the same', plays:'Both played it more than ... times',
+    song:'Song you both replayed', artist:'Artist',
+    s4:'4. Your top (optional, for the charts)', s4h:'From your Top Artists and Top Songs cards.',
+    wT:'Open your Wrapped first', wH:"In the app: the **Wrapped banner on Home**, or search **\"2026 Wrapped\"**.\n**Audio Twin cards** are near the end, after Top Artists.\nTip: screenshot them. Your answers here save as you type.", wBtn:'Open my Wrapped ↗', top1:'Top artist #1', top2:'Top artist #2', topSong:'Top song #1',
+    s5:'5. Contact', s5h:"Only **strong matches (75%+)** see your Instagram.\n**Remember your PIN**: you need it to check results.",
+    email:'Email for new-match alerts', emailH:"One email when someone new matches you at 90%+. Never shown to anyone.",
+    ig:'Your Instagram', igShort:'Instagram', pin:'Choose a PIN (4–8 digits)',
+    go:'Sign up and find my twin',
+    lookT:'Check my matches', lookH:"Results change as people join. Check back in a few days.", lookBtn:'Check',
+    boardT:'Everyone\'s top', total:n=>`${n} people signed up`, b1:'Top artist #1', b2:'Top artists #1 + #2', b3:'Top song #1', none:'No data yet', ppl:n=>`${n}`,
+    foot:"Not affiliated with Spotify. Instagram is shown only to strong matches. Delete your data anytime in \"My results\".",
+    matching:'Matching...', looking:'Checking...', saved:"You're in! Results update as more people join.", netErr:'Connection failed, please try again.', loadErr:'Could not load, try again later.', loading:'Loading...',
+    resT:ig=>`Matches for @${ig}`, likely:n=>`${n} likely twin${n>1?'s':''}`, cands:n=>`${n} candidate${n===1?'':'s'} so far`,
+    empty:"No match yet. Your twin may not have signed up.\nShare this site, then check \"My results\" later.",
+    noLoc:'Location not given', yrs:a=>`${a} y/o`, joinedP:j=>`joined ${j}`,
+    wBoth:'Same "connected" page', wYou:'Your twin matches them', wThem:'Their twin matches you',
+    locked:'Below 75%, Instagram hidden', sameTop:(n,a)=>`${n} other ${n===1?'person has':'people have'} ${a} as their top artist too.`,
+    edit:'Edit my info', del:'Delete my info', delSure:'Press again to delete', deleted:'Deleted.', delErr:'Delete failed, try later.',
+    shareT:'Help your twin find you', shareH:"Your twin may not know this site. Post this where they might see it:",
+    shareX:'Post on X', shareTh:'Post on Threads', shareWa:'WhatsApp', shareCopy:'Copy text', copied:'Copied!', shareNative:'Share...',
+    shareTxt:(d,u)=>`Looking for my Spotify #AudioTwin 🎧 They\'re close to ${[d.tw_city,d.tw_country].filter(Boolean).join(', ')}${d.tw_age?', '+d.tw_age:''}${d.tw_sign?', '+d.tw_sign:''}${d.link_a&&d.link_b?`. We hop from ${d.link_a} to ${d.link_b}`:''}. Is it you? Find your twin 👉 ${u} #SpotifyWrapped`,
+    month:'Month', err:{}
+  },
+  zh: {
+    title:'找到你的 Audio Twin',
+    sub:"Spotify 幫你配了一位陌生人，**來這裡真的找到他。**\n把 Audio Twin 卡片上的資料填進來，對方也登記後就會配對成功。",
+    tabForm:'登記配對', tabLook:'查我的結果', tabBoard:'Top 排行',
+    s1:'1. 你自己', s1h:"這是對方在 Wrapped 裡看到的你。\n除了標「選填」的，**都要填**。打錯字沒關係。",
+    myCity:'你的城市', myCountry:'你的國家', age:'年齡', sign:'星座', joined:'加入 Spotify（月／年）',
+    req:'必填', opt:'選填', fixed:v=>`已自動修正為「${v}」`,
+    helpT:'不知道自己的年齡或加入 Spotify 的時間？這樣查',
+    helpAge:"年齡：Spotify 個人頁面有你的生日：",
+    helpJoin1:"加入時間（快）：找信箱裡最舊的「Welcome to Spotify」信。", helpGmail:'在 Gmail 搜尋',
+    helpJoin2:"加入時間（準）：隱私設定 →「下載你的資料」，檔案裡有建立帳號的日期（要等幾天）。",
+    helpUnsure:"不確定就只填年份，或留空。",
+    pvT:'隱私與安全', coffee:'請我喝杯咖啡', coffeeH:"網站免費，一個人維護。覺得有用的話，請我喝杯咖啡 ☕",
+    remT:'提醒我回來看', remH:"你的 Twin 可能晚點才登記。設個 3 天後的提醒回來查（記得 PIN）。", remBtn:'加到 Google 日曆',
+    remTitle:'回來查 Spotify Audio Twin 配對結果', remDesc:(ig,u)=>`打開 ${u} →「查我的結果」，用 @${ig} 和你的 PIN 登入。`,
+    pv1:"**你的 IG 不會公開。**只有配對 75% 以上的人看得到，分數在伺服器上計算。",
+    pv2:"分數較低（30% 以上）的人，只看得到你的城市、國家、年齡、星座和加入時間。這些 Spotify 本來就會給你的 Twin 看。",
+    pv3:"資料存在只有站長能開的私人 Google 試算表，只用於配對和匿名排行，不會出售或分享。Email 只用來通知新配對。",
+    pv4:"不會跟你要 Spotify 或 IG 密碼。PIN 經過雜湊才儲存。請不要用真正的密碼當 PIN。",
+    pv5:"**隨時可刪除：**「查我的結果」→ 輸入 IG 和 PIN → 刪除，立即移除。",
+    pv6:"IG 無法驗證是否本人，私訊前請自己判斷。本站與 Spotify 無關。",
+    s2:'2. 你的 Twin（照 Spotify 畫面抄）', s2h:"Audio Twin 卡片：「Your audio twin is close to…」那頁。",
+    twCity:'Twin 的城市', twCountry:'Twin 的國家',
+    s3:"3. 你們怎麼連在一起", s3h:"Audio Twin 的下一頁。雙方看到的一樣，是**最準的線索**。例：",
+    linkA:'hop from（藝人 1）', linkB:'to（藝人 2）', sharedN:'幾位 top artists 相同', plays:'都重播超過幾次',
+    song:'你們都重播的歌', artist:'歌手',
+    s4:'4. 你的 Top（選填，用在排行榜）', s4h:'在 Top Artists 和 Top Songs 卡片。',
+    wT:'先打開你的 Wrapped', wH:"App **首頁最上方的 Wrapped 橫幅**，或搜尋 **「2026 Wrapped」**。\n**Audio Twin 卡片**在後段，Top Artists 之後。\n小技巧：先截圖。這裡填的內容會自動保存。", wBtn:'打開我的 Wrapped ↗', top1:'Top 1 藝人', top2:'Top 2 藝人', topSong:'Top 1 歌曲',
+    s5:'5. 聯絡方式', s5h:"只有**高分配對（75% 以上）**看得到你的 IG。\n**請記住 PIN**，之後查結果要用。",
+    email:'Email（有新配對時通知你）', emailH:"有新的人和你配對到 90% 以上時，寄一封信通知你。不會公開。",
+    ig:'你的 IG 帳號', igShort:'IG 帳號', pin:'自訂 PIN（4–8 位數字）',
+    go:'登記並開始配對',
+    lookT:'查我的配對結果', lookH:"有新的人登記，結果就會變。過幾天再來看。", lookBtn:'查看',
+    boardT:'大家的 Top', total:n=>`共 ${n} 人登記`, b1:'Top 1 藝人', b2:'Top 1 + Top 2 藝人', b3:'Top 1 歌曲', none:'還沒有資料', ppl:n=>`${n} 人`,
+    foot:"非 Spotify 官方網站。IG 只給高分配對看。隨時可在「查我的結果」刪除資料。",
+    matching:'配對中…', looking:'查詢中…', saved:"登記完成！有新的人加入，結果會更新。", netErr:'連線失敗，請再試一次。', loadErr:'載入失敗，稍後再試。', loading:'載入中…',
+    resT:ig=>`@${ig} 的配對結果`, likely:n=>`${n} 位很可能是你的 Twin`, cands:n=>`目前 ${n} 位候選人`,
+    empty:"還沒配到。你的 Twin 可能還沒登記。\n把網站分享出去，之後到「查我的結果」看看。",
+    noLoc:'未填地點', yrs:a=>`${a} 歲`, joinedP:j=>`加入 ${j}`,
+    wBoth:'Connected 頁相同', wYou:'你看到的 Twin 對上他', wThem:'他看到的 Twin 對上你',
+    locked:'分數未達 75%，暫不顯示 IG', sameTop:(n,a)=>`另外有 ${n} 人的 Top 1 藝人也是 ${a}。`,
+    edit:'修改我的資料', del:'刪除我的資料', delSure:'再按一次確認刪除', deleted:'已刪除。', delErr:'刪除失敗，稍後再試',
+    shareT:'幫你的 Twin 找到你', shareH:"你的 Twin 可能不知道這個網站。把這段貼到他可能看到的地方（英文比較多人看得懂）：",
+    shareX:'發到 X', shareTh:'發到 Threads', shareWa:'WhatsApp', shareCopy:'複製文字', copied:'已複製！', shareNative:'分享…',
+    shareTxt:null,
+    month:'月',
+    err:{'請填 IG 帳號':0}
+  }
+};
+T.zh.shareTxt = T.en.shareTxt;   // 分享文案一律用英文，對方才看得懂
+T.es = Object.assign({}, T.en, {
+    title:'Encuentra a tu Audio Twin',
+    sub:"Spotify te emparejó con un desconocido. **Encuéntralo de verdad.**\nEscribe lo que muestran tus tarjetas de Audio Twin. Cuando tu twin también se registre, harán match.",
+    tabForm:'Registrarme', tabLook:'Mis resultados', tabBoard:'Rankings',
+    s1:'1. Tú', s1h:"Así te ve tu twin en su Wrapped.\n**Rellena todo** salvo las casillas Opcional. Los errores de escritura no importan.",
+    myCity:'Tu ciudad', myCountry:'Tu país', age:'Edad', sign:'Signo', joined:'Te uniste a Spotify (mes / año)',
+    req:'Obligatorio', opt:'Opcional', fixed:v=>`Corregido a "${v}"`,
+    helpT:'¿No sabes tu edad o fecha de registro? Cómo consultarlo',
+    helpAge:"Edad: tu fecha de nacimiento está en tu perfil de Spotify:",
+    helpJoin1:"Fecha de registro (rápido): tu email \"Welcome to Spotify\" más antiguo.", helpGmail:'Buscar en Gmail',
+    helpJoin2:"Fecha de registro (exacto): Privacidad → \"Descargar tus datos\". El archivo muestra cuándo se creó la cuenta (tarda unos días).",
+    helpUnsure:"¿No estás seguro? Pon solo el año, o déjalo en blanco.",
+    pvT:'Privacidad y seguridad', coffee:'Apóyame', coffeeH:"Sitio gratis, lo lleva una sola persona. Un café lo mantiene vivo ☕",
+    remT:'Recuérdame volver', remH:"Tu twin puede registrarse más tarde. Vuelve a mirar en 3 días (guarda tu PIN).", remBtn:'Añadir a Google Calendar',
+    remTitle:'Revisar mis matches de Spotify Audio Twin', remDesc:(ig,u)=>`Abre ${u} → "Mis resultados" y entra como @${ig} con tu PIN.`,
+    pv1:"**Tu Instagram nunca es público.** Solo lo ve quien coincida contigo al 75%+. Las puntuaciones se calculan en el servidor.",
+    pv2:"Los matches más bajos (30%+) solo ven tu ciudad, país, edad, signo y fecha de registro. Spotify ya se los muestra a tu twin.",
+    pv3:"Los datos están en una hoja de Google privada que solo abre quien gestiona el sitio. Solo se usan para matches y rankings anónimos, nunca se venden ni comparten. Tu email opcional es solo para avisos.",
+    pv4:"Nunca pedimos tu contraseña de Spotify o Instagram. Tu PIN se guarda cifrado. No uses una contraseña real como PIN.",
+    pv5:"**Bórralo cuando quieras:** \"Mis resultados\" → Instagram + PIN → Borrar. Se elimina al instante.",
+    pv6:"No podemos verificar cuentas de Instagram: escribe solo a matches de confianza. No afiliado a Spotify.",
+    s2:'2. Tu twin (cópialo de Spotify)', s2h:"La tarjeta de Audio Twin: \"Tu audio twin está cerca de…\"",
+    twCity:'Ciudad de tu twin', twCountry:'País de tu twin',
+    s3:'3. Cómo están conectados', s3h:"La siguiente página de Audio Twin. Los dos ven la misma, así que es **la mejor pista**. Ejemplo:",
+    linkA:'de (artista 1)', linkB:'a (artista 2)', sharedN:'Cuántos artistas top coinciden', plays:'Ambos la escucharon más de ... veces',
+    song:'Canción que ambos repitieron', artist:'Artista',
+    s4:'4. Tu top (opcional, para los rankings)', s4h:'De tus tarjetas Top Artists y Top Songs.',
+    wT:'Primero abre tu Wrapped', wH:"En la app: el **banner de Wrapped en Inicio**, o busca **\"2026 Wrapped\"**.\nLas **tarjetas de Audio Twin** están casi al final, después de Top Artists.\nConsejo: haz capturas. Lo que escribas aquí se guarda solo.", wBtn:'Abrir mi Wrapped ↗', top1:'Artista top #1', top2:'Artista top #2', topSong:'Canción top #1',
+    s5:'5. Contacto', s5h:"Solo los **matches fuertes (75%+)** ven tu Instagram.\n**Recuerda tu PIN**: lo necesitas para ver resultados.",
+    email:'Email para avisos de nuevos matches', emailH:"Un email cuando alguien nuevo coincida contigo al 90%+. Nadie más lo ve.",
+    ig:'Tu Instagram', igShort:'Instagram', pin:'Elige un PIN (4–8 dígitos)',
+    go:'Registrarme y buscar a mi twin',
+    lookT:'Ver mis matches', lookH:"Los resultados cambian cuando se une más gente. Vuelve en unos días.", lookBtn:'Ver',
+    boardT:'El top de todos', total:n=>`${n} personas registradas`, b1:'Artista top #1', b2:'Artistas top #1 + #2', b3:'Canción top #1', none:'Aún no hay datos',
+    foot:"No afiliado a Spotify. Tu Instagram solo lo ven matches fuertes. Borra tus datos cuando quieras en \"Mis resultados\".",
+    matching:'Buscando...', looking:'Consultando...', saved:"¡Listo! Los resultados se actualizan cuando se une más gente.", netErr:'Error de conexión, inténtalo de nuevo.', loadErr:'No se pudo cargar, inténtalo más tarde.', loading:'Cargando...',
+    resT:ig=>`Matches de @${ig}`, likely:n=>`${n} posible${n>1?'s':''} twin${n>1?'s':''}`, cands:n=>`${n} candidato${n===1?'':'s'} por ahora`,
+    empty:"Aún no hay match. Puede que tu twin no se haya registrado.\nComparte el sitio y mira \"Mis resultados\" más tarde.",
+    noLoc:'Ubicación no indicada', yrs:a=>`${a} años`, joinedP:j=>`se unió en ${j}`,
+    wBoth:'Misma página de "conexión"', wYou:'Tu twin coincide con esta persona', wThem:'Su twin coincide contigo',
+    locked:'Menos de 75%, Instagram oculto', sameTop:(n,a)=>`${n} ${n===1?'persona más tiene':'personas más tienen'} a ${a} como artista top.`,
+    edit:'Editar mis datos', del:'Borrar mis datos', delSure:'Pulsa otra vez para borrar', deleted:'Borrado.', delErr:'No se pudo borrar, inténtalo más tarde.',
+    shareT:'Ayuda a tu twin a encontrarte', shareH:"Puede que tu twin no conozca este sitio. Publica esto donde pueda verlo:",
+    shareX:'Publicar en X', shareTh:'Publicar en Threads', shareCopy:'Copiar texto', copied:'¡Copiado!', shareNative:'Compartir...',
+    month:'Mes'
+});
+const ERR_ES = {
+  '請填 IG 帳號':'Escribe tu Instagram.',
+  'PIN 要 4 到 8 位數字':'El PIN debe tener 4–8 dígitos.',
+  '請至少填你的國家和 Twin 的國家':'Rellena al menos tu país y el de tu twin.',
+  '這個 IG 已經有人登記了，PIN 不對':'Este Instagram ya está registrado y el PIN no es correcto.',
+  'IG 或 PIN 不對':'Instagram o PIN incorrectos.',
+  '找不到這個 IG，先填表登記吧':'No encontramos ese Instagram. Regístrate primero.'
+};
+const WHY_ES = {'國家':'país','城市':'ciudad','年齡':'edad','年齡差 1':'edad ±1','星座':'signo','聽歌時段':'horario de escucha','年齡差 2':'edad ±2','加入年月':'mes de registro','加入年份':'año de registro','加入年份差 1':'año de registro ±1','共同藝人數差 1':'nº de artistas en común ±1','播放次數相近':'reproducciones parecidas','共同重播歌曲':'canción en común','共同藝人數':'nº de artistas en común','播放次數':'reproducciones'};
+const SIGN_ES = ['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'];
+const MONTH_ES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const ERR_EN = {
+  '請填 IG 帳號':'Please enter your Instagram.',
+  'PIN 要 4 到 8 位數字':'PIN must be 4–8 digits.',
+  '請至少填你的國家和 Twin 的國家':'Please fill in at least your country and your twin’s country.',
+  '這個 IG 已經有人登記了，PIN 不對':'This Instagram is already signed up and the PIN is wrong.',
+  'IG 或 PIN 不對':'Instagram or PIN is wrong.',
+  '找不到這個 IG，先填表登記吧':'Instagram not found. Sign up first.'
+};
+const WHY_EN = {'國家':'country','城市':'city','年齡':'age','年齡差 1':'age ±1','星座':'star sign','聽歌時段':'listening time','年齡差 2':'age ±2','加入年月':'joined month','加入年份':'joined year','加入年份差 1':'joined year ±1','共同藝人數差 1':'shared artist count ±1','播放次數相近':'play count close','共同重播歌曲':'shared song','共同藝人數':'shared artist count','播放次數':'play count'};
+
+let lang = 'en';
+try { const s = localStorage.getItem('at_lang2'); if (s==='zh'||s==='es') lang = s; } catch(e){}
+const t = k => T[lang][k];
+const errText = s => lang==='zh' ? s : ((lang==='es'?ERR_ES:ERR_EN)[s] || s);
+const whyText = s => {
+  if (lang==='zh') return s;
+  const m = /^串連藝人 (\d) 位相同$/.exec(s);
+  if (lang==='es') return m ? `${m[1]} artista${m[1]==='1'?'':'s'} de conexión coincide${m[1]==='1'?'':'n'}` : (WHY_ES[s] || s);
+  return m ? `${m[1]} linking artist${m[1]==='1'?'':'s'} match` : (WHY_EN[s] || s);
+};
+
+let lastRes = null, lastPin = '', boardCache = null;
+
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+
+function applyLang(){
+  document.documentElement.lang = lang==='zh' ? 'zh-Hant' : lang;
+  document.querySelectorAll('[data-i]').forEach(n => { const v = t(n.dataset.i); if (typeof v !== 'string') return; if (v.includes('**')) n.innerHTML = v.replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); else n.textContent = v; });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang===lang));
+  document.querySelectorAll('label.req,label.opt').forEach(l => { const sp=l.querySelector('span[data-i]'); if(!sp) return; let g=l.querySelector('.tag'); if(!g){ g=el('span'); sp.after(g); } const r=l.classList.contains('req'); g.className='tag o'; g.style.display=r?'none':''; g.textContent=t('opt'); });
+  document.querySelectorAll('.signs').forEach(s => { const v=s.value; s.innerHTML = '<option value="">—</option>' + SIGNS.map((x,i)=>`<option value="${x}">${lang==='es'?SIGN_ES[i]:x}${lang==='zh'?' '+SIGN_ZH[i]:''}</option>`).join(''); s.value=v; });
+  document.querySelectorAll('.months').forEach(s => { const v=s.value; s.innerHTML = `<option value="">${t('month')}</option>` + MONTHS.map((x,i)=>`<option value="${x}">${lang==='zh'?(i+1)+' 月':lang==='es'?MONTH_ES[i]:x}</option>`).join(''); s.value=v; });
+  paintCoffee();
+  if (lastRes) renderResult(lastRes, lastPin, true);
+  if (!$('#tab-board').hidden) loadBoard();
+}
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { lang = b.dataset.lang; try{ localStorage.setItem('at_lang2', lang); }catch(e){} applyLang(); });
+$('#countries').innerHTML = COUNTRIES.map(c=>`<option value="${c}">`).join('');
+$('#cities').innerHTML = 'Taipei,New Taipei,Taichung,Kaohsiung,Tainan,Taoyuan,Hsinchu,Hong Kong,Macau,Tokyo,Osaka,Kyoto,Yokohama,Nagoya,Fukuoka,Sapporo,Seoul,Busan,Incheon,Shanghai,Beijing,Shenzhen,Guangzhou,Singapore,Kuala Lumpur,Bangkok,Manila,Quezon City,Jakarta,Surabaya,Ho Chi Minh City,Hanoi,Mumbai,Delhi,Bangalore,Sydney,Melbourne,Brisbane,Perth,Auckland,London,Manchester,Birmingham,Glasgow,Dublin,Paris,Lyon,Berlin,Hamburg,Munich,Amsterdam,Rotterdam,Brussels,Madrid,Barcelona,Valencia,Seville,Lisbon,Porto,Rome,Milan,Naples,Vienna,Zurich,Stockholm,Oslo,Copenhagen,Helsinki,Warsaw,Prague,Budapest,Athens,Istanbul,Dubai,Cairo,Lagos,Johannesburg,Cape Town,New York,Los Angeles,Chicago,Houston,San Francisco,Seattle,Boston,Miami,Atlanta,Dallas,Toronto,Vancouver,Montreal,Mexico City,Guadalajara,Monterrey,Bogotá,Medellín,Lima,Santiago,Buenos Aires,Córdoba,São Paulo,Rio de Janeiro,Caracas,Quito,Montevideo'.split(',').map(c=>`<option value="${c}">`).join('');
+
+// 贊助連結（PayPal.me、Ko-fi 等都可以）：有了之後貼在這裡，按鈕就會出現
+const COFFEE_URL = '';
+function coffeeBox(){
+  if (!COFFEE_URL) return null;
+  const box = el('div','coffee-card'); box.append(el('p',null,t('coffeeH')));
+  const a = el('a',null,'☕ '+t('coffee')); a.href = COFFEE_URL; a.target = '_blank'; a.rel = 'noopener';
+  const w = el('p','coffee'); w.style.margin = '0'; w.append(a); box.append(w);
+  return box;
+}
+function paintCoffee(){
+  const f = $('#coffeeFoot'); f.innerHTML = ''; const c = coffeeBox(); if (c) f.append(c);
+  document.querySelectorAll('.coffeeSlot').forEach(s => { s.innerHTML=''; const b = coffeeBox(); if (b) s.append(b); });
+}
+function remindBox(ig){
+  const box = el('div','remind');
+  box.append(el('h2',null,t('remT')), el('p',null,t('remH')));
+  const d = new Date(Date.now() + 3*864e5), d2 = new Date(d.getTime() + 864e5);
+  const ymd = x => x.getFullYear() + String(x.getMonth()+1).padStart(2,'0') + String(x.getDate()).padStart(2,'0');
+  const a = el('a','ig','📅 '+t('remBtn'));
+  a.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(t('remTitle')) +
+    '&dates=' + ymd(d) + '/' + ymd(d2) + '&details=' + encodeURIComponent(t('remDesc')(ig, SITE_URL));
+  a.target = '_blank'; a.rel = 'noopener'; a.style.marginTop = '0';
+  box.append(a);
+  return box;
+}
+
+/* ---------- 輸入自動修正 ---------- */
+const CTRY_ALIAS = {'Taiwan':'tw,roc,台灣,臺灣,台湾','United States':'us,usa,america,united states of america,美國,美国','United Kingdom':'uk,gb,great britain,britain,england,scotland,wales,英國,英国','South Korea':'korea,republic of korea,kr,韓國,南韓,韩国,한국','Japan':'jp,日本','China':'prc,中國,中国','Hong Kong':'hk,香港','Macau':'macao,澳門','Singapore':'sg,新加坡','Malaysia':'馬來西亞','Thailand':'泰國','Philippines':'ph,菲律賓','Indonesia':'印尼','Vietnam':'viet nam,越南','India':'印度','Australia':'au,澳洲','New Zealand':'nz,紐西蘭','Canada':'加拿大','Mexico':'墨西哥','Brazil':'brasil,巴西','Germany':'deutschland,德國','France':'法國','Switzerland':'schweiz,suisse,瑞士','Austria':'österreich,奧地利','Netherlands':'holland,the netherlands,nederland,荷蘭','Spain':'españa,西班牙','Italy':'italia,義大利,意大利','Czechia':'czech republic,捷克','United Arab Emirates':'uae,阿聯','Sweden':'瑞典','Norway':'挪威','Denmark':'丹麥','Finland':'芬蘭','Poland':'波蘭','Turkey':'türkiye,土耳其','Ireland':'愛爾蘭','Portugal':'葡萄牙','Belgium':'比利時','Greece':'希臘'};
+const nk = s => String(s||'').normalize('NFKC').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g,'');
+function lev(a,b){ const d=[]; for(let i=0;i<=a.length;i++){ d[i]=[i]; for(let j=1;j<=b.length;j++) d[i][j]= i? Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)) : j; } return d[a.length][b.length]; }
+const CIDX = {};
+COUNTRIES.forEach(c => CIDX[nk(c)] = c);
+Object.entries(CTRY_ALIAS).forEach(([c,al]) => al.split(',').forEach(a => CIDX[nk(a)] = c));
+function fixCountry(v){
+  const n = nk(v); if(!n) return v;
+  if (CIDX[n]) return CIDX[n];
+  if (n.length < 4 || /[^a-z0-9]/.test(n)) return v;
+  let best=null, bd=99;
+  Object.keys(CIDX).forEach(k => { if(k.length<4 || /[^a-z0-9]/.test(k)) return; const d=lev(n,k); if(d<bd){ bd=d; best=CIDX[k]; } });
+  return bd <= (n.length<=6?1:n.length<=10?2:3) ? best : v;
+}
+function titleCase(v){
+  // 只修全小寫，或 5 個字以上的全大寫（BTS、SZA 這種保留）
+  const letters = v.replace(/[^A-Za-z]/g,'');
+  if (!letters) return v;
+  const allLow = letters === letters.toLowerCase(), allUp = letters === letters.toUpperCase();
+  if (!(allLow || (allUp && letters.length > 4))) return v;
+  return v.toLowerCase().replace(/(^|[\s\-(/&.'])([a-z])/g, (m,p,c) => p + c.toUpperCase());
+}
+function tidy(inp){
+  let v = String(inp.value||'').normalize('NFKC').replace(/[\u200b-\u200d\ufeff]/g,'').replace(/\s+/g,' ').trim();
+  const c = inp.classList;
+  if (c.contains('dg')) v = v.replace(/[^0-9]/g,'');
+  else if (c.contains('yr')) { v = v.replace(/[^0-9]/g,''); if (v.length===2) v = '20'+v; }
+  else if (c.contains('emf')) v = v.replace(/\s/g,'').toLowerCase();
+  else if (c.contains('igf')) v = v.replace(/^@+/,'').replace(/\s/g,'').toLowerCase();
+  else if (c.contains('ctry')) v = fixCountry(titleCase(v));
+  else if (c.contains('nm')) v = titleCase(v);
+  return v;
+}
+document.querySelectorAll('#f input').forEach(inp => {
+  inp.addEventListener('change', () => {
+    const before = inp.value, after = tidy(inp);
+    if (after === before) return;
+    inp.value = after;
+    if (inp.type === 'password') return;
+    const lab = inp.closest('label'); let note = lab.querySelector('.fix');
+    if (!note) { note = el('span','fix'); lab.append(note); }
+    // 只把真的改了字的情況告訴使用者（不提示只是去掉空白）
+    note.textContent = before.trim().replace(/\s+/g,' ') === after ? '' : t('fixed')(after);
+  });
+});
+
+const API = 'https://script.google.com/macros/s/AKfycbzRvgxll-s9opCcejyw81qdjbk2Qc524I2xV2JNjxa8gDQLSpX9Xf0CVucOFe_Dvppn6g/exec';
+const call = (fn, arg) => (window.google && google.script && google.script.run)
+  ? new Promise((ok, bad) => { google.script.run.withSuccessHandler(ok).withFailureHandler(bad)[fn](arg); })
+  : fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({fn, arg})})
+      .then(r => r.json()).then(j => { if (j.e) throw new Error(j.e); return j.r; });
+
+function show(tab){
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===tab));
+  ['form','look','board'].forEach(x=>$('#tab-'+x).hidden = x!==tab);
+  $('#result').hidden = tab==='board' || !lastRes;
+  if(tab==='board') loadBoard();
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+
+try { const g = localStorage.getItem('at_ig'); if(g){ $('#ig').value=g; $('#l_ig').value=g; } } catch(e){}
+
+function ring(p){
+  const r=30, c=2*Math.PI*r, col = p>=75?'#c6f24e':p>=50?'#7ab8ff':'#777';
+  return `<svg class="ring" viewBox="0 0 72 72"><circle cx="36" cy="36" r="${r}" stroke="#2c2c2c" stroke-width="7" fill="none"/>
+  <circle cx="36" cy="36" r="${r}" stroke="${col}" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 36 36)"/>
+  <text x="36" y="42" text-anchor="middle">${Number(p)|0}%</text></svg>`;
+}
+
+function shareBox(d){
+  const box = el('div','share');
+  box.append(el('h2',null,t('shareT')), el('p',null,t('shareH')));
+  const text = T.en.shareTxt(d, SITE_URL);
+  const ta = el('textarea'); ta.value = text; box.append(ta);
+  const btns = el('div','sbtns');
+  const link = (label, href, main) => { const a = el('a', main?'main':null, label); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  if (navigator.share) {
+    const nb = el('button','main',t('shareNative')); nb.type='button';
+    nb.onclick = () => navigator.share({ text: ta.value }).catch(()=>{});
+    btns.append(nb);
+  }
+  btns.append(
+    link(t('shareX'), 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(ta.value), !navigator.share),
+    link(t('shareTh'), 'https://www.threads.net/intent/post?text=' + encodeURIComponent(ta.value)),
+    link(t('shareWa'), 'https://wa.me/?text=' + encodeURIComponent(ta.value))
+  );
+  const cp = el('button',null,t('shareCopy')); cp.type='button';
+  cp.onclick = async () => {
+    try { await navigator.clipboard.writeText(ta.value); }
+    catch(e){ ta.focus(); ta.select(); try{ document.execCommand('copy'); }catch(_){} }
+    cp.textContent = t('copied');
+  };
+  btns.append(cp);
+  ta.addEventListener('input', () => {
+    btns.querySelectorAll('a').forEach(a => { a.href = a.href.replace(/(text=).*$/, '$1' + encodeURIComponent(ta.value)); });
+  });
+  box.append(btns);
+  return box;
+}
+
+function renderResult(res, pin, quiet){
+  lastRes = res; lastPin = pin;
+  const box = $('#result'); box.innerHTML=''; box.hidden = !$('#tab-board').hidden;
+  const card = el('section','card');
+  const head = el('div','res-head');
+  head.append(el('h2',null,t('resT')(res.ig)));
+  const likely = res.matches.filter(m=>m.likely).length;
+  head.append(el('span','hint', likely ? t('likely')(likely) : t('cands')(res.matches.length)));
+  card.append(head);
+  if(!res.matches.length) card.append(el('p','empty',t('empty')));
+  res.matches.forEach(m=>{
+    const row = el('div','match');
+    const r = el('div'); r.innerHTML = ring(m.pct); row.append(r);
+    const body = el('div');
+    body.append(el('div','loc', [m.who.city, m.who.country].filter(Boolean).join(', ') || t('noLoc')));
+    const i = SIGNS.indexOf(m.who.sign);
+    const facts = [m.who.age && t('yrs')(m.who.age), m.who.sign && ((lang==='es'&&i>=0?SIGN_ES[i]:m.who.sign)+(lang==='zh'&&i>=0?' '+SIGN_ZH[i]:'')), m.who.joined && t('joinedP')(m.who.joined)].filter(Boolean).join(' · ');
+    body.append(el('div','facts', facts));
+    const lines = el('div','why');
+    [['b',t('wBoth'),m.why.both],['y',t('wYou'),m.why.you],['t',t('wThem'),m.why.them]].forEach(([c,label,l])=>{
+      if(!l || !l.length) return;
+      const ln = el('div','wl'); ln.append(el('span','dot '+c), el('b',null,label+(lang==='zh'?'：':': ')), document.createTextNode(l.map(whyText).join(lang==='zh'?'、':', ')));
+      lines.append(ln);
+    });
+    body.append(lines);
+    if(m.likely && m.ig){
+      const a = el('a','ig','IG @'+m.ig);
+      a.href = 'https://www.instagram.com/'+encodeURIComponent(m.ig)+'/';
+      a.target='_blank'; a.rel='noopener';
+      body.append(a);
+    } else body.append(el('span','locked',t('locked')));
+    row.append(body); card.append(row);
+  });
+  if(res.data.top1 && res.sameTop>1) card.append(el('p','hint', t('sameTop')(Math.max(0,res.sameTop-1), res.data.top1)));
+  if(!likely) card.append(shareBox(res.data));
+  card.append(remindBox(res.ig));
+  const cb = coffeeBox(); if (cb) card.append(cb);
+  const tools = el('div'); tools.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin-top:14px';
+  const edit = el('button','ghost',t('edit')); edit.type='button';
+  edit.onclick=()=>{ fill(res.data, res.ig, pin); show('form'); window.scrollTo(0,0); };
+  const del = el('button','ghost',t('del')); del.type='button';
+  del.onclick = async ()=>{
+    if(del.dataset.sure!=='1'){ del.dataset.sure='1'; del.textContent=t('delSure'); return; }
+    del.disabled=true;
+    try{ const r = await call('api_delete',{ig:res.ig,pin}); if(r.ok){ lastRes=null; box.innerHTML=''; box.append(el('p','msg',t('deleted'))); } else { del.textContent=errText(r.err); } }
+    catch(e){ del.textContent=t('delErr'); }
+  };
+  tools.append(edit, del); card.append(tools);
+  box.append(card);
+  if(!quiet) box.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function fill(d, ig, pin){
+  Object.keys(d).forEach(k=>{ const i = document.getElementById(k); if(i) i.value = d[k]; });
+  $('#ig').value = ig; $('#pin').value = pin || '';
+}
+
+
+// 草稿自動保存：切去 Spotify 再回來不會不見（PIN 不存）
+const DRAFT_KEY = 'at_draft';
+function saveDraft(){ try{ const d={}; document.querySelectorAll('#f input,#f select').forEach(i=>{ if(i.name && i.name!=='pin' && i.value) d[i.name]=i.value; }); localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); }catch(e){} }
+function restoreDraft(){ try{ const d = JSON.parse(localStorage.getItem(DRAFT_KEY)||'{}'); Object.keys(d).forEach(k=>{ const i=document.querySelector('#f [name="'+k+'"]'); if(i && !i.value) i.value=d[k]; }); }catch(e){} }
+$('#f').addEventListener('input', saveDraft);
+$('#f').addEventListener('change', saveDraft);
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) saveDraft(); });
+
+$('#f').addEventListener('submit', async ev=>{
+  ev.preventDefault();
+  document.querySelectorAll('#f input').forEach(i => { i.value = tidy(i); });
+  const data = Object.fromEntries(new FormData($('#f')).entries());
+  $('#fmsg').className='msg'; $('#fmsg').textContent=t('matching'); $('#goBtn').disabled=true;
+  try{
+    const r = await call('api_submit', data);
+    if(!r.ok){ $('#fmsg').className='msg err'; $('#fmsg').textContent=errText(r.err); return; }
+    $('#fmsg').textContent=t('saved');
+    try{ localStorage.setItem('at_ig', r.ig); }catch(e){}
+    $('#l_ig').value = r.ig;
+    boardCache = r.board; renderResult(r, data.pin);
+  }catch(e){ $('#fmsg').className='msg err'; $('#fmsg').textContent=t('netErr'); }
+  finally{ $('#goBtn').disabled=false; }
+});
+
+$('#lf').addEventListener('submit', async ev=>{
+  ev.preventDefault();
+  const pin = $('#l_pin').value;
+  $('#lmsg').className='msg'; $('#lmsg').textContent=t('looking'); $('#lookBtn').disabled=true;
+  try{
+    const r = await call('api_lookup', {ig:$('#l_ig').value, pin});
+    if(!r.ok){ $('#lmsg').className='msg err'; $('#lmsg').textContent=errText(r.err); return; }
+    $('#lmsg').textContent=''; boardCache = r.board; renderResult(r, pin);
+  }catch(e){ $('#lmsg').className='msg err'; $('#lmsg').textContent=t('netErr'); }
+  finally{ $('#lookBtn').disabled=false; }
+});
+
+async function loadBoard(){
+  const wrap = $('#boards');
+  if(!boardCache){
+    wrap.innerHTML=''; wrap.append(el('p','empty',t('loading')));
+    try{ boardCache = await call('api_board'); }catch(e){ wrap.innerHTML=''; wrap.append(el('p','empty',t('loadErr'))); return; }
+  }
+  const b = boardCache;
+  $('#btotal').textContent = t('total')(b.total);
+  wrap.innerHTML='';
+  [[t('b1'), b.top1], [t('b2'), b.top12], [t('b3'), b.song]].forEach(([title, list])=>{
+    const col = el('div'); col.append(el('h2',null,title));
+    if(!list.length) col.append(el('p','hint',t('none')));
+    const max = list.length ? list[0].n : 1;
+    list.forEach((x,i)=>{
+      const row = el('div','bar');
+      row.append(el('span','n', String(i+1)));
+      const tt = el('span','t'); const fb = el('i'); fb.style.width = (x.n/max*100)+'%';
+      tt.append(fb, el('span',null,x.name)); row.append(tt);
+      row.append(el('span','n', t('ppl')(x.n)));
+      col.append(row);
+    });
+    wrap.append(col);
+  });
+}
+
+applyLang();
+restoreDraft();
+}
+</script>
+</body>
+</html>
