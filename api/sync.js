@@ -1,4 +1,4 @@
-// 從舊系統（Google 試算表）搬資料進 Supabase。需要 x-sync-token 標頭。
+// 從舊系統（Google 試算表）搬資料進 Neon。需要 x-sync-token 標頭。
 // mode=full：全部覆蓋寫入；mode=gap：只補新資料庫還沒有的 IG（切換後補漏用）
 const m = require('../lib/match');
 const db = require('../lib/db');
