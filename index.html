@@ -224,6 +224,7 @@ details.help a{color:var(--lime)}
   <section class="card">
     <div class="res-head"><h2 data-i="boardT"></h2><span class="hint" id="btotal"></span></div>
     <div class="boards" id="boards"></div>
+    <div class="coffeeSlot"></div>
   </section>
 </div>
 
@@ -528,6 +529,7 @@ function show(tab){
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===tab));
   ['form','look','board'].forEach(x=>$('#tab-'+x).hidden = x!==tab);
   $('#result').hidden = tab==='board' || !lastRes;
+  $('#coffeeFoot').hidden = tab==='board';
   if(tab==='board') loadBoard();
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
