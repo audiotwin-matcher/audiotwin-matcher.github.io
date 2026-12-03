@@ -98,7 +98,7 @@ details.help a{color:var(--lime)}
 .remind{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#181818}
 .remind h2{font-size:17px}.remind p{margin:0 0 10px;font-size:14px;color:var(--mute)}
 .coffee-card{margin:14px 0;padding:14px;border-radius:14px;background:#2a2608;border:1px solid #ffdd00;text-align:center}
-.coffee-card p{margin:0 0 10px;font-size:14px;color:var(--ink)}
+.coffee-card p{white-space:pre-line;margin:0 0 10px;font-size:14px;color:var(--ink)}
 .coffee{text-align:center;margin:18px 0 0}.coffee a{display:inline-flex;align-items:center;gap:8px;background:#ffdd00;color:#111;font-weight:700;border-radius:999px;padding:10px 20px;text-decoration:none;min-height:44px}
 .share{margin-top:14px;padding:14px;border:1px dashed var(--lime);border-radius:14px}
 .share p{margin:0 0 10px;font-size:14px;color:var(--mute)}
@@ -264,7 +264,7 @@ const T = {
     helpJoin1:"Join date (quick): your oldest \"Welcome to Spotify\" email.", helpGmail:'Search Gmail',
     helpJoin2:"Join date (exact): Privacy settings → \"Download your data\". The account file shows the creation date (takes a few days).",
     helpUnsure:"Not sure? Enter just the year, or leave it blank.",
-    pvT:'Privacy & safety', coffee:'Support me', coffeeH:"Free site, run by one person. A coffee keeps it going ☕",
+    pvT:'Privacy & safety', coffee:'Support me', coffeeH:"Made by an indie builder creating cool things that spark real human connection.\nIf you found your twin (or almost did), a coffee keeps me building ☕",
     remT:'Remind me to come back', remH:"Your twin may sign up later. Check again in 3 days (keep your PIN).", remBtn:'Add to Google Calendar',
     remTitle:'Check my Spotify Audio Twin matches', remDesc:(ig,u)=>`Open ${u} → "My results" and log in as @${ig} with your PIN.`,
     pv1:"**Your Instagram is never public.** Only people who match you at 75%+ see it. Scores are calculated on the server.",
@@ -311,7 +311,7 @@ const T = {
     helpJoin1:"加入時間（快）：找信箱裡最舊的「Welcome to Spotify」信。", helpGmail:'在 Gmail 搜尋',
     helpJoin2:"加入時間（準）：隱私設定 →「下載你的資料」，檔案裡有建立帳號的日期（要等幾天）。",
     helpUnsure:"不確定就只填年份，或留空。",
-    pvT:'隱私與安全', coffee:'請我喝杯咖啡', coffeeH:"網站免費，一個人維護。覺得有用的話，請我喝杯咖啡 ☕",
+    pvT:'隱私與安全', coffee:'請我喝杯咖啡', coffeeH:"我是一個獨立 builder，專做能讓人產生真實連結的酷東西。\n如果這裡幫你找到（或差點找到）你的 Twin，一杯咖啡讓我繼續做下去 ☕",
     remT:'提醒我回來看', remH:"你的 Twin 可能晚點才登記。設個 3 天後的提醒回來查（記得 PIN）。", remBtn:'加到 Google 日曆',
     remTitle:'回來查 Spotify Audio Twin 配對結果', remDesc:(ig,u)=>`打開 ${u} →「查我的結果」，用 @${ig} 和你的 PIN 登入。`,
     pv1:"**你的 IG 不會公開。**只有配對 75% 以上的人看得到，分數在伺服器上計算。",
@@ -361,7 +361,7 @@ T.es = Object.assign({}, T.en, {
     helpJoin1:"Fecha de registro (rápido): tu email \"Welcome to Spotify\" más antiguo.", helpGmail:'Buscar en Gmail',
     helpJoin2:"Fecha de registro (exacto): Privacidad → \"Descargar tus datos\". El archivo muestra cuándo se creó la cuenta (tarda unos días).",
     helpUnsure:"¿No estás seguro? Pon solo el año, o déjalo en blanco.",
-    pvT:'Privacidad y seguridad', coffee:'Apóyame', coffeeH:"Sitio gratis, lo lleva una sola persona. Un café lo mantiene vivo ☕",
+    pvT:'Privacidad y seguridad', coffee:'Apóyame', coffeeH:"Hecho por un creador independiente que construye cosas que crean conexiones humanas reales.\nSi encontraste a tu twin (o casi), un café me ayuda a seguir creando ☕",
     remT:'Recuérdame volver', remH:"Tu twin puede registrarse más tarde. Vuelve a mirar en 3 días (guarda tu PIN).", remBtn:'Añadir a Google Calendar',
     remTitle:'Revisar mis matches de Spotify Audio Twin', remDesc:(ig,u)=>`Abre ${u} → "Mis resultados" y entra como @${ig} con tu PIN.`,
     pv1:"**Tu Instagram nunca es público.** Solo lo ve quien coincida contigo al 75%+. Las puntuaciones se calculan en el servidor.",
