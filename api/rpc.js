@@ -72,7 +72,10 @@ async function notify(me, meIg, rows) {
 
 async function result(ig, d, rows) {
   const b = await getBoard();
-  return { ok: true, ig, data: d, matches: m.matchesFor(d, ig, rows), sameTop: b.total < BOARD_MIN ? 0 : sameTop(d, b), board: publicBoard(b) };
+  const matches = m.matchesFor(d, ig, rows), skip = {};
+  rows.forEach(r => { const s = m.score(d, r.d); if (s && s.pct >= m.LIKELY) skip[r.ig] = 1; });
+  const persona = b.total < BOARD_MIN ? null : m.personaFor(d, ig, (await db.personaRows()).map(r => ({ ig: r.ig, d: r.data })), skip);
+  return { ok: true, ig, data: d, matches, persona, sameTop: b.total < BOARD_MIN ? 0 : sameTop(d, b), board: publicBoard(b) };
 }
 
 const API = {
@@ -81,7 +84,7 @@ const API = {
     if (ig.length < 2) return { ok: false, err: '請填 IG 帳號' };
     if (pin.length < 4 || pin.length > 8) return { ok: false, err: 'PIN 要 4 到 8 位數字' };
     const d = m.clean(raw);
-    if (!d.my_country || !d.tw_country) return { ok: false, err: '請至少填你的國家和 Twin 的國家' };
+    if (!d.my_country || !d.tw_country || !d.my_city || !d.tw_city) return { ok: false, err: '請至少填你的國家和 Twin 的國家' };
     const h = pinHash(ig, pin);
     const mine = await db.getByIg(ig);
     const row = { data: d, email: d.email, my_cc: cc(d.my_country), tw_cc: cc(d.tw_country) };
